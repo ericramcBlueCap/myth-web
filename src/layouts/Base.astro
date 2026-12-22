@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LogoSprite from '../components/LogoSprite.astro';
+import type { ComponentProps } from 'astro/types';
+
+type Props = ComponentProps<typeof Seo> & { darkHeader?: boolean };
+const { darkHeader = false, ...seo } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo {...seo} />
+    <meta name="theme-color" content="#F4F3EF" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <LogoSprite />
+    <a class="skip" href="#main">Skip to content</a>
+    <div class={darkHeader ? 'on-dark' : 'on-paper'}><Header /></div>
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+  </body>
+</html>

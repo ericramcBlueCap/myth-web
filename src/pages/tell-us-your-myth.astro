@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Logo from '../components/Logo.astro';
+import { PAGES, SITE } from '../data/site';
+import { webPage, breadcrumbs, organization } from '../data/schema';
+
+const page = PAGES.contact;
+const endpoint = process.env.FORM_ENDPOINT || import.meta.env.FORM_ENDPOINT || '';
+if (import.meta.env.PROD && !endpoint) {
+  console.warn('[contact form] FORM_ENDPOINT is not set: the form will open an email draft instead of submitting.');
+}
+const next = [
+  { glyph: 'g-haze', style: '--d:24px;--w:5px;--b:2px', title: 'We listen', text: 'We review your challenge, your information and how your team works today.' },
+  { glyph: 'g-ring', style: '--d:26px;--w:5px', title: 'We show you', text: 'A demo that answers real questions about information like yours.' },
+  { glyph: 'g-thin', style: '--d:26px', title: 'We choose together', text: 'Where to start, with an honest recommendation.' },
+];
+const types = ['Insurer', 'Reinsurer', 'Insurance broker', 'Reinsurance broker', 'MGA', 'Other'];
+---
+<Base title={page.title} description={page.description} path={page.path} darkHeader schema={[webPage(page, 'ContactPage', { about: { '@id': organization['@id'] } }), breadcrumbs(page)]}>
+  <div class="on-dark">
+    <section class="wrap layout">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1 class="h1">Tell us<br />your myth.</h1>
+        <p class="intro">The challenge you consider impossible.</p>
+        <h2 class="eyebrow next-title">What happens next</h2>
+        <ol class="next">
+          {next.map((n) => (
+            <li><span class={`glyph ${n.glyph}`} style={n.style} aria-hidden="true" /><div><h3 class="label">{n.title}</h3><p>{n.text}</p></div></li>
+          ))}
+        </ol>
+        <p class="direct">Prefer email? <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <form id="contact" aria-label="Tell us your myth" method="post" action={endpoint || `mailto:${SITE.email}`} enctype={endpoint ? 'multipart/form-data' : 'text/plain'} data-endpoint={endpoint} data-email={SITE.email}>
+        <p class="hint">All fields are required.</p>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="e-name" /><p class="error" id="e-name"></p></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160" required aria-describedby="e-company" /><p class="error" id="e-company"></p></div>
+        <div class="field"><label for="f-type">Type of company</label><select id="f-type" name="company_type" required aria-describedby="e-type"><option value="">Select one</option>{types.map((t) => <option>{t}</option>)}</select><p class="error" id="e-type"></p></div>
+        <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="e-email" /><p class="error" id="e-email"></p></div>
+        <div class="field"><label for="f-myth">Your myth</label><textarea id="f-myth" name="myth" rows="5" maxlength="5000" placeholder="The challenge you consider impossible." required aria-describedby="e-myth"></textarea><p class="error" id="e-myth"></p></div>
+        <div class="trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <p class="hint">How we handle your information: <a href="/privacy/">Privacy</a>.</p>
+        <button type="submit" class="btn">Tell us your myth.<Arrow size={20} /></button>
+        <p class="status" role="status" tabindex="-1"></p>
+      </form>
+    </section>
+    <div class="cta"><Logo class="haze" /></div>
+  </div>
+</Base>
+
+<script src="../scripts/contact-form.ts"></script>
+
+<style>
+  .layout { padding-block: 72px 112px; display: grid; gap: 64px 72px; align-items: start; }
+  .layout > * { min-width: 0; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: 1fr 1fr; } }
+  .intro { margin-top: 28px; font-size: 20px; line-height: 1.45; color: var(--mist); }
+  .next-title { margin-top: 64px; }
+  .next { margin-top: 24px; display: grid; gap: 24px; max-width: 460px; }
+  .next li { display: flex; gap: 20px; }
+  .next .g-haze::before { border-color: var(--mist); }
+  .next h3 { letter-spacing: .16em; }
+  .next p { margin-top: 6px; font-size: 16px; color: var(--mist); }
+  .direct { margin-top: 48px; font-size: 16px; color: var(--mist); }
+  .direct a { color: var(--paper); text-decoration: underline; text-underline-offset: 4px; }
+
+  form { padding: 40px; border-radius: 8px; background: var(--paper); color: var(--ink); display: grid; gap: 24px; }
+  @media (max-width: 480px) { form { padding: 28px 20px; } }
+  label { display: block; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--graphite); }
+  input, select, textarea { margin-top: 8px; display: block; width: 100%; height: 52px; padding: 0 16px; border: 1px solid var(--graphite); border-radius: 4px; background-color: #fff; color: var(--ink); font: inherit; }
+  textarea { height: 140px; padding-block: 14px; line-height: 1.45; resize: vertical; }
+  ::placeholder { color: var(--label); opacity: 1; }
+  form :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  [aria-invalid='true'] { border: 2px solid #A3200D; }
+  .error { font-size: 15px; font-weight: 500; color: #A3200D; }
+  .error:not(:empty) { margin-top: 6px; }
+  .hint { font-size: 15px; color: var(--graphite); }
+  .hint a { text-decoration: underline; text-underline-offset: 3px; }
+  .on-dark .hint a:hover { color: var(--ink); }
+  .on-dark form .btn { background: var(--ink); color: var(--paper); }
+  .on-dark form .btn:hover { background: var(--graphite); }
+  .btn[aria-disabled='true'] { opacity: .6; cursor: progress; }
+  .status { font-size: 16px; font-weight: 600; }
+  .status:empty { display: none; }
+  .status.failed { color: #A3200D; }
+  .trap { position: absolute; left: -9999px; }
+
+  .cta { border-top: 1px solid var(--graphite); padding: 72px var(--gutter); display: flex; justify-content: center; }
+  .cta :global(.haze) { width: 40%; min-width: 220px; opacity: .55; filter: blur(18px); transition: filter 1.6s ease, opacity 1.6s ease; }
+  .cta:hover :global(.haze) { filter: blur(0); opacity: .9; }
+</style>

@@ -1,0 +1,13 @@
+---
+import NodeField from './NodeField.astro';
+---
+<NodeField />
+<div class="flow">
+  <span>Data</span><i aria-hidden="true" /><span>Information</span><i aria-hidden="true" /><span>Knowledge</span>
+</div>
+<style>
+  .flow { margin-top: 32px; display: flex; align-items: center; gap: 16px; font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+  i { position: relative; flex: 1; min-width: 12px; height: 1px; background: currentColor; }
+  i::after { content: ''; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+  @media (max-width: 480px) { .flow { gap: 8px; font-size: 10px; letter-spacing: .1em; } }
+</style>

@@ -1,0 +1,33 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../data/site';
+---
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="row">
+      <a href="/" class="logo-link" aria-label="Myth, home"><Logo /></a>
+      <nav aria-label="Footer">
+        <a href="/knowledge-base/">Knowledge Base</a>
+        <a href="/our-approach/">Our approach</a>
+        <a href="/about/">About</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/tell-us-your-myth/">Tell us your myth.</a>
+      </nav>
+    </div>
+    <div class="row contact">
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href="/privacy/">Privacy</a>
+    </div>
+    <div class="row meta"><span>From blur to clarity.</span><span>© 2026 Myth</span></div>
+  </div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--graphite); }
+  .wrap { padding-block: 48px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 44px; }
+  .logo-link { display: flex; }
+  .logo-link :global(.logo) { height: 36px; }
+  nav { display: flex; flex-wrap: wrap; gap: 12px 44px; font-size: 16px; font-weight: 500; }
+  .contact { margin-top: 40px; font-size: 16px; gap: 12px 24px; }
+  .meta { margin-top: 24px; gap: 12px 24px; font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--mist); }
+</style>

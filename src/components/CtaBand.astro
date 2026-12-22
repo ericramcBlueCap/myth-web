@@ -1,0 +1,22 @@
+---
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+interface Props { lead?: string }
+const { lead } = Astro.props;
+---
+<section class="cta on-dark">
+  <Logo class="haze" />
+  <div class="wrap">
+    {lead && <p class="lead">{lead}</p>}
+    <h2 class="h2">Tell us your myth.</h2>
+    <a href="/tell-us-your-myth/" class="btn">Tell us your myth.<Arrow size={20} /></a>
+  </div>
+</section>
+<style>
+  .cta { position: relative; overflow: hidden; }
+  .cta :global(.haze) { position: absolute; right: 4%; top: 50%; width: 46%; transform: translateY(-50%); opacity: .55; filter: blur(22px); transition: filter 1.6s ease, opacity 1.6s ease; }
+  .cta:hover :global(.haze) { filter: blur(0); opacity: .9; }
+  .wrap { position: relative; padding-block: 104px; }
+  .lead { max-width: 440px; margin-bottom: 20px; font-size: 20px; color: var(--mist); }
+  .btn { margin-top: 36px; }
+</style>

@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PAGES } from '../data/site';
+import { webPage, breadcrumbs } from '../data/schema';
+
+const page = PAGES.ourApproach;
+const steps = [
+  {
+    title: ['Tell us', 'your myth.'], glyph: 'g-disc', style: '--d:18px;--b:3.5px',
+    text: 'We listen. What do you consider impossible, and why?',
+    get: 'The challenge, written clearly as the myth we will question.',
+    decide: 'Whether it is worth questioning.',
+  },
+  {
+    title: ['Question the', 'impossible.'], glyph: 'g-haze', style: '--d:22px;--w:4px;--b:1.6px',
+    text: 'We look at your systems, your data and your constraints, security and governance included, and we question what everyone assumes can’t be done. Then we tell you where you can start.',
+    get: 'What you thought couldn’t be done, and what can, with a clear recommendation on where to start.',
+    decide: 'Where to start.',
+  },
+  {
+    title: ['Prove what’s', 'possible.'], glyph: 'g-ring', style: '--d:24px;--w:4px',
+    text: 'We connect your first systems, set up your Knowledge Base and run real cases on your own data.',
+    get: 'A working Knowledge Base your team can use to ask, see and automate, with answers that cite their sources.',
+    decide: 'Which cases matter most.',
+  },
+  {
+    title: ['Scale what', 'works.'], glyph: 'g-thin', style: '--d:26px',
+    text: 'We make it robust and keep adding data sources, use cases and teams.',
+    get: 'A Knowledge Base that is part of how your teams work.',
+    decide: 'How far to go: which systems, which teams, how much to automate.',
+  },
+];
+const rail = ['01 Myth', '02 Question', '03 Prove', '04 Scale'];
+---
+<Base title={page.title} description={page.description} path={page.path} schema={[webPage(page), breadcrumbs(page)]}>
+  <section class="hero wrap">
+    <p class="eyebrow">Our approach</p>
+    <h1 class="h1">From the impossible<br />to the real.</h1>
+    <p class="intro">Aim as high as you want. We get there in four steps, and you decide how far to go.</p>
+  </section>
+
+  <section class="ruled" aria-label="The four steps">
+    <div class="story">
+      <div class="stage wrap">
+        <div class="col">
+          <ol class="caps">
+            {steps.map((s, i) => (
+              <li class={`cap c${i + 1}`}>
+                <div class="step"><span class={`glyph ${s.glyph}`} style={s.style} aria-hidden="true" /><p class="eyebrow">Step 0{i + 1}</p></div>
+                <h2 class="h2">{s.title[0]}<br />{s.title[1]}</h2>
+                <p class="body">{s.text}</p>
+                <dl>
+                  <div><dt>You get</dt><dd>{s.get}</dd></div>
+                  <div><dt>You decide</dt><dd class="strong">{s.decide}</dd></div>
+                </dl>
+              </li>
+            ))}
+          </ol>
+          <div class="rail" aria-hidden="true">
+            <div class="track"><div class="bar" /></div>
+            <div class="labels">{rail.map((l, i) => <span class={`l${i + 1}`}>{l}</span>)}</div>
+          </div>
+        </div>
+        <div class="orbcol">
+          <div class="orbbox" role="img" aria-label="A circle that goes from a blurred disc to a sharp, thin ring as the four steps advance.">
+            <div class="orb"><div class="hole" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lead="It starts with the challenge you consider impossible." />
+</Base>
+
+<style>
+  .hero { padding-block: 72px 56px; }
+  .intro { margin-top: 28px; max-width: 520px; font-size: 20px; line-height: 1.45; color: var(--graphite); }
+
+  /* 1. Base: static stacked steps. This is what reduced motion and older browsers get. */
+  .stage { padding-block: 40px 88px; }
+  .col { display: flex; flex-direction: column; max-width: 640px; }
+  .cap { padding-top: 44px; }
+  .cap:first-child { padding-top: 28px; }
+  .cap + .cap { margin-top: 44px; border-top: 1px solid var(--rule); }
+  .step { display: flex; align-items: center; gap: 14px; }
+  .step .glyph { transform: scale(2); transform-origin: 0 50%; margin: 16px 30px 16px 0; }
+  .cap h2 { margin-top: 16px; }
+  .cap .body { margin-top: 20px; max-width: 480px; font-size: 18px; }
+  dl { margin-top: 28px; max-width: 480px; font-size: 16px; line-height: 1.45; border-bottom: 1px solid var(--rule); }
+  dl > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 20px; border-top: 1px solid var(--rule); padding-block: 12px; }
+  dt { padding-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--label); white-space: nowrap; }
+  .strong { font-weight: 600; }
+  .rail, .orbcol { display: none; }
+  .track { height: 1px; background: rgb(17 17 17 / .2); }
+  .bar { height: 1px; background: var(--ink); transform-origin: left center; }
+  .labels { margin-top: 14px; display: flex; justify-content: space-between; gap: 8px; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  .orbbox { position: relative; width: 100%; max-width: 420px; margin-inline: auto; aspect-ratio: 1; }
+  .orb { position: absolute; inset: 14%; border-radius: 50%; background: var(--mist); overflow: hidden; }
+  .hole { position: absolute; inset: 0; border-radius: 50%; background: var(--paper); transform: scale(.97); }
+
+  /* 2. Wide screens: two columns. The orb stays in view, without animation. */
+  @media (min-width: 1100px) {
+    .stage { display: flex; gap: 72px; padding-block: 96px; }
+    .col { flex: 1 1 440px; max-width: 540px; }
+    .orbcol { display: block; flex: 1 1 480px; min-width: 0; align-self: flex-start; position: sticky; top: calc(50vh - 210px); }
+    .step .glyph { transform: none; margin: 0; }
+    .cap, .cap:first-child { padding-top: 0; }
+    .cap + .cap { margin-top: 64px; border-top: 0; }
+    .cap .body { font-size: 20px; }
+    .labels { margin-top: 16px; font-size: 12px; letter-spacing: .24em; gap: 12px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    .story { view-timeline: --aps block; }
+
+    /* 3. Stacked with motion: sticky progress rail and a reveal per step. */
+    @media (prefers-reduced-motion: no-preference) and ((max-width: 1099px) or (max-height: 679px)) {
+      .rail { display: block; order: -1; position: sticky; top: 0; z-index: 2; padding: 16px 0 14px; background: var(--paper); }
+      .bar { animation: grow 1s linear both; animation-timeline: --aps; animation-range: contain 0% contain 100%; }
+      .cap { animation: rise 1s linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    }
+
+    /* Longhands on purpose: the CSS compiler turns a nameless `animation: 1s linear both` into `none`. */
+    /* 4. Pinned stage. Only when the viewport is tall enough to show a whole step. */
+    @media (prefers-reduced-motion: no-preference) and (min-width: 1100px) and (min-height: 680px) {
+      .story { height: 3400px; }
+      .stage { position: sticky; top: 0; height: 100vh; height: 100svh; max-height: 900px; padding-block: 0; align-items: center; }
+      .orbcol { position: static; align-self: center; }
+      .rail { display: block; margin-top: 40px; }
+      .caps { display: grid; }
+      .cap { grid-area: 1 / 1; margin: 0 !important; }
+      .cap, .orb, .hole, .bar, .l2, .l3, .l4 {
+        animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --aps; animation-range: contain 0% contain 100%;
+      }
+      .c1 { animation-name: c1; } .c2 { animation-name: c2; } .c3 { animation-name: c3; } .c4 { animation-name: c4; }
+      .orb { animation-name: orb; } .hole { animation-name: hole; } .bar { animation-name: grow; }
+      .l2 { animation-name: l2; } .l3 { animation-name: l3; } .l4 { animation-name: l4; }
+    }
+  }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  @keyframes orb { 0%, 20% { filter: blur(40px); } 48% { filter: blur(18px); } 70%, 100% { filter: blur(0); } }
+  @keyframes hole { 0%, 20% { transform: scale(0); } 48% { transform: scale(.5); } 72% { transform: scale(.74); } 100% { transform: scale(.95); } }
+  @keyframes c1 { 0%, 18% { opacity: 1; transform: none; } 24%, 100% { opacity: 0; transform: translateY(-14px); } }
+  @keyframes c2 { 0%, 22% { opacity: 0; transform: translateY(14px); } 28%, 44% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: translateY(-14px); } }
+  @keyframes c3 { 0%, 46% { opacity: 0; transform: translateY(14px); } 52%, 68% { opacity: 1; transform: none; } 74%, 100% { opacity: 0; transform: translateY(-14px); } }
+  @keyframes c4 { 0%, 70% { opacity: 0; transform: translateY(14px); } 76%, 100% { opacity: 1; transform: none; } }
+  @keyframes l2 { 0%, 22% { opacity: .4; } 28%, 100% { opacity: 1; } }
+  @keyframes l3 { 0%, 46% { opacity: .4; } 52%, 100% { opacity: 1; } }
+  @keyframes l4 { 0%, 70% { opacity: .4; } 76%, 100% { opacity: 1; } }
+</style>

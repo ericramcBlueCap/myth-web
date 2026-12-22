@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PAGES } from '../data/site';
+import { FAQ } from '../data/faq';
+import { webPage, breadcrumbs } from '../data/schema';
+
+const page = PAGES.faq;
+const faqPage = webPage(page, 'FAQPage', {
+  mainEntity: FAQ.flatMap((g) => g.items).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+});
+---
+<Base title={page.title} description={page.description} path={page.path} schema={[faqPage, breadcrumbs(page)]}>
+  <section class="hero wrap">
+    <p class="eyebrow">FAQ</p>
+    <h1 class="h2">Knowledge base for insurance and reinsurance: questions and answers.</h1>
+  </section>
+  {FAQ.map((g) => (
+    <section class="ruled">
+      <div class="wrap group">
+        <h2>{g.group}</h2>
+        <div>
+          {g.items.map(([q, a]) => <div class="item"><h3>{q}</h3><p>{a}</p></div>)}
+        </div>
+      </div>
+    </section>
+  ))}
+  <CtaBand />
+</Base>
+<style>
+  .hero { padding-block: 72px 96px; }
+  .hero h1 { max-width: 900px; }
+  .group { padding-block: 72px; display: grid; gap: 32px 72px; }
+  h2 { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; }
+  .item { padding-block: 28px; border-top: 1px solid var(--rule); }
+  .item:first-child { padding-top: 0; border-top: 0; }
+  .item:last-child { padding-bottom: 0; }
+  h3 { font-size: 20px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; }
+  .item p { margin-top: 10px; max-width: 640px; color: var(--graphite); }
+  @media (min-width: 960px) { .group { grid-template-columns: 2fr 3fr; } }
+</style>

@@ -1,0 +1,52 @@
+# Myth website, Apache / LiteSpeed. See docs/deployment.md.
+Options -Indexes
+DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+AddType image/avif .avif
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+
+RewriteEngine On
+
+# SSL certificate validation must stay reachable over plain HTTP.
+RewriteRule ^\.well-known/ - [L]
+# The error document is served in place, never redirected.
+RewriteRule ^404\.html$ - [L]
+
+# Every other domain goes to the canonical one, in a single hop.
+RewriteCond %{HTTP_HOST} ^(myth\.solutions|(www\.)?myth\.it\.com)(:\d+)?$ [NC]
+RewriteRule ^ https://www.myth.solutions%{REQUEST_URI} [R=301,L]
+
+# HTTPS. X-Forwarded-Proto covers the case of a CDN in front of the server.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# One URL per page: trailing slash, no index.html.
+RewriteCond %{THE_REQUEST} \s/(.*/)?index\.html[\s?]
+RewriteRule ^(.*/)?index\.html$ https://%{HTTP_HOST}/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.+[^/])$ https://%{HTTP_HOST}/$1/ [R=301,L]
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; frame-ancestors 'none'"
+  # /_astro/ has its own .htaccess with long-lived caching.
+  Header set Cache-Control "public, max-age=0, must-revalidate"
+
+  # Keep Hostinger's temporary domain out of search engines.
+  <IfModule mod_setenvif.c>
+    SetEnvIfNoCase Host "\.hostingersite\.com$" STAGING
+    Header always set X-Robots-Tag "noindex" env=STAGING
+  </IfModule>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/manifest+json application/xml image/svg+xml
+</IfModule>

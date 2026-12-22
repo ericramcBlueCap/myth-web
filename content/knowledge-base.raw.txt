@@ -1,0 +1,194 @@
+Knowledge Base
+Our approach
+About
+Tell us your myth.
+Myth Knowledge Base
+One knowledge base
+for all
+your systems.
+Connect the data you already have. Turn it into answers your team can trust.
+Tell us your myth.
+Data
+Information
+Knowledge
+How it works
+From data
+to knowledge.
+We connect each of your systems and organize what is in them into one knowledge base. Your team and your AI can reach it, and every answer points back to its source.
+Data
+Dispersed.
+Each system keeps its own piece, in its own format.
+Information
+Connected.
+One knowledge base, organized so people and AI can reach it.
+Knowledge
+With context.
+Each piece knows what it relates to and where it comes from, so your team gets answers with their source.
+Wisdom
+Wisdom is yours.
+Knowledge is the base. Wisdom is what you build on it: your experience, your judgment, your decision.
+Data
+Information
+Knowledge
+Wisdom
+What we connect
+Your data.
+Connected.
+A real answer is never in one place. It lives in your systems, your spreadsheets and your documents. A knowledge base has to read all three.
+Systems
+Core platform
+ERP & CRM
+Databases
+Spreadsheets
+Bordereaux
+Reports & exports
+Excel files
+Documents
+Contracts & wordings
+Email
+Presentations & PDFs
+Meeting transcripts
+How your team uses it
+One connected base.
+Three ways to use it.
+01 / Ask
+Ask it in a chat.
+Plain-language questions in the AI you choose, including your own model. Every answer cites its source.
+Which contracts renew next quarter, and what changed?
+Sources
+Core platform
+Bordereaux
+Contract
+02 / See
+Get it as a dashboard.
+Dashboards, reports and PDFs from the same sources, with our built-in AI analytics.
+Renewals by month
+Dashboard
+Report
+PDF
+03 / Automate
+Let it run on its own.
+Reminders, reports, reconciliations and routine processes that arrive in the tools your team already uses. You decide how far to go.
+Every Monday
+8:00
+Renewals this month, closest first
+How far to go
+Remind
+Reconcile
+Run
+M
+# renewals
+Sent automatically
+Renewals report
+PDF
+For every team
+Every team asks
+different questions.
+The questions that matter cross several systems. One base answers them all.
+Underwriting
+Which accounts are growing but losing profitability?
+Draws on
+Systems · Spreadsheets · Documents
+Commercial
+Which clients renew soon, and where can we grow?
+Draws on
+Systems · Documents
+Legal
+Which contracts have this clause and open exposure?
+Draws on
+Documents · Systems
+Compliance
+Which active clients are missing documents?
+Draws on
+Systems · Documents
+Finance
+Which premiums are still unreconciled, by reinsurer?
+Draws on
+Systems · Spreadsheets
+Technology
+Which reports break if this system changes?
+Draws on
+Systems · Spreadsheets
+People
+What does our policy say, and where have we applied it?
+Draws on
+Documents · Systems
+Underwriting
+Which accounts are growing but losing profitability?
+Draws on
+Systems · Spreadsheets · Documents
+Commercial
+Which clients renew soon, and where can we grow?
+Draws on
+Systems · Documents
+Legal
+Which contracts have this clause and open exposure?
+Draws on
+Documents · Systems
+Compliance
+Which active clients are missing documents?
+Draws on
+Systems · Documents
+Finance
+Which premiums are still unreconciled, by reinsurer?
+Draws on
+Systems · Spreadsheets
+Technology
+Which reports break if this system changes?
+Draws on
+Systems · Spreadsheets
+People
+What does our policy say, and where have we applied it?
+Draws on
+Documents · Systems
+Underwriting
+Which accounts are growing but losing profitability?
+Draws on
+Systems · Spreadsheets · Documents
+Commercial
+Which clients renew soon, and where can we grow?
+Draws on
+Systems · Documents
+Legal
+Which contracts have this clause and open exposure?
+Draws on
+Documents · Systems
+Compliance
+Which active clients are missing documents?
+Draws on
+Systems · Documents
+Finance
+Which premiums are still unreconciled, by reinsurer?
+Draws on
+Systems · Spreadsheets
+Technology
+Which reports break if this system changes?
+Draws on
+Systems · Spreadsheets
+People
+What does our policy say, and where have we applied it?
+Draws on
+Documents · Systems
+Trust and governance
+Answers you can trace.
+Access you can control.
+Data that stays yours.
+Traceable
+Every answer finds the information across your systems, explains what it means and cites where it came from.
+Access by role
+People and AI agents see only the information their role allows.
+In your environment
+Your information is processed in your environment, not ours.
+Governed
+A log of every query, plus our expertise to set up your AI governance.
+Your AI
+It works with the AI you choose, including your own model.
+Your pace
+You choose which systems to connect first and how far to automate.
+Tell us your myth.
+Knowledge Base
+Our approach
+About
+Tell us your myth.
+From blur to clarity.
+© 2026 Myth

@@ -1,0 +1,30 @@
+---
+// DRAFT. noindex and not in the sitemap. Before launch: fill the pending items, get legal review,
+// then remove `noindex` and add the page to PAGES in src/data/site.ts.
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Privacy Notice (Draft) | Myth" description="How Myth handles the information you send through this website." path="/privacy/" noindex>
+  <Prose>
+    <p class="eyebrow">Draft, pending legal review</p>
+    <h1 class="h2">Privacy notice</h1>
+    <p>This draft describes how this website handles the information you send us. It is not final.</p>
+    <h2>Who is responsible</h2>
+    <p>Myth. <mark>Pending: legal entity name and address.</mark></p>
+    <h2>What we collect</h2>
+    <p>Only what you enter in the contact form:</p>
+    <ul><li>Name</li><li>Company and type of company</li><li>Work email</li><li>The challenge you describe</li></ul>
+    <p>This website does not set cookies and does not use analytics.</p>
+    <h2>What we use it for</h2>
+    <p>To review your challenge and reply to you. <mark>Pending: legal basis and any other use.</mark></p>
+    <h2>Who receives it</h2>
+    <p><mark>Pending: form delivery, email and hosting providers, and the countries where they process data.</mark></p>
+    <h2>How long we keep it</h2>
+    <p><mark>Pending: retention period.</mark></p>
+    <h2>Your rights</h2>
+    <p>To ask about your information, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. <mark>Pending: rights and procedures that apply in the United States, Mexico and Latin America.</mark></p>
+    <h2>Changes to this notice</h2>
+    <p><mark>Pending: effective date and how changes are communicated.</mark></p>
+  </Prose>
+</Base>

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Myth — Knowledge Base</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111111}
+a{color:#111111;text-decoration:none}
+a:hover{color:#333333}
+.on-dark a{color:#F4F3EF}
+.on-dark a:hover{color:#A5A5A5}
+.reveal .veil{transition:clip-path 1.6s cubic-bezier(.2,.7,.2,1)}
+.reveal:hover .veil{clip-path:inset(0 100% 0 0)!important}
+.reveal .rule{transition:left 1.6s cubic-bezier(.2,.7,.2,1)}
+.reveal:hover .rule{left:0!important}
+.cta .haze{transition:filter 1.6s ease,opacity 1.6s ease}
+.cta:hover .haze{filter:blur(0)!important;opacity:.9!important}
+.kb-rail{display:none}
+@media (prefers-reduced-motion: no-preference){
+@supports (animation-timeline: view()){
+.kb-story{height:3100px;view-timeline:--kbs block}
+.kb-stage{position:sticky;top:0;height:100vh;max-height:900px;min-height:680px;padding-top:0!important;padding-bottom:0!important;align-content:center}
+.kb-rail{display:block}
+.kb-caps{position:relative;min-height:270px}
+.kb-cap{position:absolute;left:0;right:0;top:0;margin:0!important}
+.kb-cap,.kb-svg,.kb-n,.kb-e,.kb-sp,.kb-ring,.kb-h,.kb-halo,.kb-tag,.kb-bar,.kb-l2,.kb-l3,.kb-l4{animation-duration:1s;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--kbs;animation-range:contain 0% contain 100%}
+.kb-c1{animation-name:kbc1}.kb-c2{animation-name:kbc2}.kb-c3{animation-name:kbc3}.kb-c4{animation-name:kbc4}
+.kb-svg{animation-name:kbblur;animation-range:contain 0% contain 58%}
+.kb-n{animation-name:kbnode;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-range:contain var(--s) contain var(--e)}
+.kb-e,.kb-sp,.kb-ring{stroke-dasharray:1;animation-name:kbdraw;animation-range:contain var(--s) contain var(--e)}
+.kb-h{animation-name:kbpop;transform-box:fill-box;transform-origin:center;animation-range:contain 52% contain 62%}
+.kb-halo{animation-name:kbhalo;transform-box:fill-box;transform-origin:center;animation-range:contain var(--s) contain var(--e)}
+.kb-tag{animation-name:kbtag;transform-box:fill-box;transform-origin:left center;animation-range:contain var(--s) contain var(--e)}
+.kb-tl{transform-origin:right center}
+.kb-bar{animation-name:kbbar}
+.kb-l2{animation-name:kbl2}.kb-l3{animation-name:kbl3}.kb-l4{animation-name:kbl4}
+.kb-l1{opacity:1}
+@keyframes kbblur{from{filter:blur(10px)}to{filter:blur(0)}}
+@keyframes kbnode{from{transform:translate(var(--dx),var(--dy));opacity:var(--o)}to{transform:translate(0,0);opacity:1}}
+@keyframes kbdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes kbpop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes kbhalo{from{opacity:0;transform:scale(.3)}to{opacity:.6;transform:scale(1)}}
+@keyframes kbtag{from{opacity:0;transform:scaleX(0)}to{opacity:.85;transform:scaleX(1)}}
+@keyframes kbbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes kbc1{0%,18%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes kbc2{0%,28%{opacity:0;transform:translateY(14px)}34%,48%{opacity:1;transform:none}54%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes kbc3{0%,52%{opacity:0;transform:translateY(14px)}58%,74%{opacity:1;transform:none}80%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes kbc4{0%,78%{opacity:0;transform:translateY(14px)}86%,100%{opacity:1;transform:none}}
+@keyframes kbl2{0%,28%{opacity:.5}34%,100%{opacity:1}}
+@keyframes kbl3{0%,52%{opacity:.5}58%,100%{opacity:1}}
+@keyframes kbl4{0%,78%{opacity:.5}84%,100%{opacity:1}}
+}}
+@media (prefers-reduced-motion: no-preference){
+@supports (animation-timeline: view()){
+.ux-ask{view-timeline:--uxa block}.ux-see{view-timeline:--uxb block}.ux-run{view-timeline:--uxc block}
+.ux-a{animation-duration:1s;animation-timing-function:linear;animation-fill-mode:both;animation-range:cover var(--s) cover var(--e)}
+.ux-ask .ux-a{animation-timeline:--uxa}.ux-see .ux-a{animation-timeline:--uxb}.ux-run .ux-a{animation-timeline:--uxc}
+.ux-type{animation-name:uxtype}.ux-line,.ux-chip,.ux-msg,.ux-sent{animation-name:uxrise}.ux-bar{animation-name:uxbar}.ux-thumb{animation-name:uxthumb}.ux-fill{animation-name:uxfill}
+@keyframes uxtype{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes uxrise{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes uxbar{from{transform:scaleY(0);filter:blur(6px)}to{transform:scaleY(1);filter:blur(0)}}
+@keyframes uxthumb{from{left:0}to{left:100%}}
+@keyframes uxfill{from{width:0}to{width:100%}}
+}}
+@media (prefers-reduced-motion: no-preference){
+.qs-track{animation:qsmove 60s linear infinite}
+.qs:hover .qs-track{animation-play-state:paused}
+@keyframes qsmove{from{transform:translateX(calc(-33.3333% + 300px))}to{transform:translateX(calc(-66.6667% + 300px))}}
+}
+@media (prefers-reduced-motion: reduce){
+.qs{overflow-x:auto!important}.qs-dup,.qs-fade{display:none!important}
+}
+</style>
+</helmet>
+<div style="background: #111111; color: #111111; font-family: Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.5; overflow: clip; min-height: 9300px">
+
+<div class="on-dark" style="background: #111111; color: #F4F3EF">
+<header style="max-width: 1360px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 56px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="Main.dc.html" aria-label="Myth, home" style="display: flex"><img src="/_blob/f76f13ba814d7fc94159b92d4525d93f" alt="myth" style="display: block; height: 40px; width: auto"></a>
+<nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 44px; font-size: 16px; font-weight: 500">
+<a href="KnowledgeBase.dc.html" aria-current="page" style="padding-bottom: 4px; border-bottom: 1px solid #F4F3EF">Knowledge Base</a>
+<a href="OurApproach.dc.html">Our approach</a>
+<a href="About.dc.html">About</a>
+<a href="TellUsYourMyth.dc.html" style="display: inline-flex; align-items: center; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 12px 20px; border-radius: 4px; background: #F4F3EF; color: #111111; font-weight: 600">Tell us your myth.<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+</nav>
+</header>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 112px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 64px 56px">
+<div style="flex: 1 1 480px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase">Myth Knowledge Base</div>
+<h1 style="margin: 28px 0 0; font-size: clamp(48px, 5.8vw, 84px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 700">One knowledge base<br>for all<br>your systems.</h1>
+<p style="margin: 32px 0 0; max-width: 520px; font-size: 20px; line-height: 1.5">Connect the data you already have. Turn it into answers your team can trust.</p>
+<a href="TellUsYourMyth.dc.html" style="margin-top: 40px; display: inline-flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 14px 24px; border-radius: 4px; background: #F4F3EF; color: #111111; font-size: 18px; font-weight: 600">Tell us your myth.<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="flex: 1 1 520px; min-width: 0">
+<svg viewBox="0 0 900 500" role="img" aria-label="Blurred, isolated points on the left become sharp, connected nodes on the right." style="display: block; width: 100%; height: auto"><defs><filter id="lg" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter><filter id="nb0" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="22"></feGaussianBlur></filter><filter id="nb1" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="11"></feGaussianBlur></filter><filter id="nb2" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="8"></feGaussianBlur></filter><filter id="nb3" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter><filter id="nb4" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="1.2"></feGaussianBlur></filter></defs><g fill="none" stroke="#F4F3EF" stroke-width="3" opacity="0.12" filter="url(#lg)"><path d="M508 73L620 73M620 73L730 73M730 73L841 73M508 195L620 195M620 195L730 195M730 195L841 195M508 315L620 315M620 315L730 315M730 315L841 315M508 436L620 436M620 436L730 436M730 436L841 436M508 315L620 195M620 73L730 195M620 315L730 436M730 195L841 73M730 315L841 195M730 436L841 315"></path></g><g fill="none" stroke="#F4F3EF" stroke-width="1.2" stroke-linecap="round"><path d="M170 73L284 73M170 195L284 195M170 315L284 315M170 436L284 436M170 73L284 195M170 315L284 436" opacity="0.12"></path><path d="M284 73L397 73M284 195L397 195M284 315L397 315M284 436L397 436" opacity="0.26"></path><path d="M284 315L397 195" opacity="0.3"></path><path d="M397 73L508 73M397 195L508 195M397 315L508 315M397 436L508 436" opacity="0.45"></path><path d="M397 73L508 195M397 315L508 436" opacity="0.5"></path><path d="M508 73L620 73M620 73L730 73M730 73L841 73M508 195L620 195M620 195L730 195M730 195L841 195M508 315L620 315M620 315L730 315M730 315L841 315M508 436L620 436M620 436L730 436M730 436L841 436M508 315L620 195M620 73L730 195M620 315L730 436M730 195L841 73M730 315L841 195M730 436L841 315" opacity="0.62"></path></g><g fill="#F4F3EF"><g opacity="0.95" filter="url(#nb0)"><circle cx="64" cy="73" r="18"></circle><circle cx="64" cy="195" r="18"></circle><circle cx="64" cy="315" r="20"></circle><circle cx="64" cy="436" r="20"></circle></g><g opacity="1" filter="url(#nb1)"><circle cx="170" cy="73" r="10"></circle><circle cx="170" cy="195" r="14"></circle><circle cx="170" cy="315" r="9"></circle><circle cx="170" cy="436" r="14"></circle></g><g opacity="0.8" filter="url(#nb2)"><circle cx="284" cy="73" r="22"></circle><circle cx="284" cy="195" r="9"></circle><circle cx="284" cy="315" r="20"></circle><circle cx="284" cy="436" r="9"></circle></g><g opacity="0.75" filter="url(#nb3)"><circle cx="397" cy="73" r="9"></circle><circle cx="397" cy="195" r="16"></circle><circle cx="397" cy="315" r="9"></circle><circle cx="397" cy="436" r="16"></circle></g><g opacity="0.88" filter="url(#nb4)"><circle cx="508" cy="73" r="13"></circle><circle cx="508" cy="195" r="9"></circle><circle cx="508" cy="315" r="15"></circle><circle cx="508" cy="436" r="9"></circle></g><g opacity="0.22" filter="url(#lg)"><circle cx="620" cy="73" r="14"></circle><circle cx="620" cy="195" r="21"></circle><circle cx="620" cy="315" r="14"></circle><circle cx="620" cy="436" r="19"></circle></g><g opacity="0.96"><circle cx="620" cy="73" r="9"></circle><circle cx="620" cy="195" r="16"></circle><circle cx="620" cy="315" r="9"></circle><circle cx="620" cy="436" r="14"></circle></g><g opacity="0.22" filter="url(#lg)"><circle cx="730" cy="73" r="16"></circle><circle cx="730" cy="195" r="16"></circle><circle cx="730" cy="315" r="16"></circle><circle cx="730" cy="436" r="16"></circle></g><g opacity="1"><circle cx="730" cy="73" r="11"></circle><circle cx="730" cy="195" r="11"></circle><circle cx="730" cy="315" r="11"></circle><circle cx="730" cy="436" r="11"></circle></g><g opacity="0.22" filter="url(#lg)"><circle cx="841" cy="73" r="20"></circle><circle cx="841" cy="195" r="15"></circle><circle cx="841" cy="315" r="19"></circle><circle cx="841" cy="436" r="16"></circle></g><g opacity="1"><circle cx="841" cy="73" r="15"></circle><circle cx="841" cy="195" r="10"></circle><circle cx="841" cy="315" r="14"></circle><circle cx="841" cy="436" r="11"></circle></g></g></svg>
+<div style="margin-top: 40px; display: flex; align-items: center; gap: 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase">
+<span>Data</span>
+<div style="flex: 1; height: 1px; background: #F4F3EF"></div>
+<svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="#F4F3EF" stroke-width="1.5" aria-hidden="true" style="margin-left: -23px"><path d="M1 1l5 5-5 5"></path></svg>
+<span>Information</span>
+<div style="flex: 1; height: 1px; background: #F4F3EF"></div>
+<svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="#F4F3EF" stroke-width="1.5" aria-hidden="true" style="margin-left: -23px"><path d="M1 1l5 5-5 5"></path></svg>
+<span>Knowledge</span>
+</div>
+</div>
+</section>
+</div>
+
+<section style="background: #F4F3EF">
+<div style="max-width: 1360px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 56px) 64px; box-sizing: border-box">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">How it works</div>
+<h2 style="margin: 20px 0 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">From data<br>to knowledge.</h2>
+<p style="margin: 24px 0 0; max-width: 620px; font-size: 20px; line-height: 1.5; color: #333333">We connect each of your systems and organize what is in them into one knowledge base. Your team and your AI can reach it, and every answer points back to its source.</p>
+</div>
+<div class="kb-story" style="background: #111111; color: #F4F3EF">
+<div class="kb-stage" style="max-width: 1360px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 56px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 72px">
+<div class="kb-left" style="flex: 1 1 440px; max-width: 560px; min-width: 0">
+<div class="kb-caps">
+<div class="kb-cap kb-c1" style="margin-bottom: 48px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #A5A5A5">Data</div>
+<div style="margin-top: 16px; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Dispersed.</div>
+<p style="margin: 20px 0 0; max-width: 440px; font-size: 20px; line-height: 1.5; color: #F4F3EF">Each system keeps its own piece, in its own format.</p>
+</div>
+<div class="kb-cap kb-c2" style="margin-bottom: 48px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #A5A5A5">Information</div>
+<div style="margin-top: 16px; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Connected.</div>
+<p style="margin: 20px 0 0; max-width: 440px; font-size: 20px; line-height: 1.5; color: #F4F3EF">One knowledge base, organized so people and AI can reach it.</p>
+</div>
+<div class="kb-cap kb-c3" style="margin-bottom: 48px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #A5A5A5">Knowledge</div>
+<div style="margin-top: 16px; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">With context.</div>
+<p style="margin: 20px 0 0; max-width: 440px; font-size: 20px; line-height: 1.5; color: #F4F3EF">Each piece knows what it relates to and where it comes from, so your team gets answers with their source.</p>
+</div>
+<div class="kb-cap kb-c4" style="margin-bottom: 48px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #A5A5A5">Wisdom</div>
+<div style="margin-top: 16px; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Wisdom is yours.</div>
+<p style="margin: 20px 0 0; max-width: 440px; font-size: 20px; line-height: 1.5; color: #F4F3EF">Knowledge is the base. Wisdom is what you build on it: your experience, your judgment, your decision.</p>
+</div>
+</div>
+<div class="kb-rail" style="margin-top: 56px">
+<div style="height: 1px; background: rgba(244, 243, 239, 0.25)"><div class="kb-bar" style="height: 1px; background: #F4F3EF; transform-origin: left center"></div></div>
+<div style="margin-top: 16px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase"><span class="kb-l1">Data</span><span class="kb-l2">Information</span><span class="kb-l3">Knowledge</span><span class="kb-l4">Wisdom</span></div>
+</div>
+</div>
+<div style="flex: 1 1 480px; min-width: 0">
+<svg class="kb-svg" viewBox="0 0 640 640" role="img" aria-label="A graph forms from scattered points: data becomes connected information, then knowledge with context, then reaches your wisdom." style="display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto"><desc>Scattered blurred points move into place, link up around a central node, gain context in the form of halos and labels, and finally connect outward to a ring that stands for your wisdom.</desc><g fill="none" stroke="#F4F3EF" stroke-linecap="round"><circle class="kb-ring" cx="320" cy="320" r="300" pathLength="1" stroke-width="1.2" transform="rotate(-90 320 320)" style="--s:80%;--e:94%"></circle><path class="kb-sp" pathLength="1" d="M191.5 122.1L156.6 68.4" stroke-width="1" opacity="0.55" style="--s:82%;--e:92%"></path><path class="kb-sp" pathLength="1" d="M273.1 78.5L262.8 25.5" stroke-width="1" opacity="0.55" style="--s:84%;--e:94%"></path><path class="kb-sp" pathLength="1" d="M365.0 88.3L377.2 25.5" stroke-width="1" opacity="0.55" style="--s:86%;--e:96%"></path><path class="kb-sp" pathLength="1" d="M454.0 113.7L483.4 68.4" stroke-width="1" opacity="0.55" style="--s:88%;--e:92%"></path><path class="kb-sp" pathLength="1" d="M212.9 530.3L183.8 587.3" stroke-width="1" opacity="0.55" style="--s:82%;--e:94%"></path><path class="kb-sp" pathLength="1" d="M134.3 481.4L93.6 516.8" stroke-width="1" opacity="0.55" style="--s:84%;--e:96%"></path><path class="kb-sp" pathLength="1" d="M96.9 396.8L36.3 417.7" stroke-width="1" opacity="0.55" style="--s:86%;--e:92%"></path><path class="kb-sp" pathLength="1" d="M74.3 307.1L20.4 304.3" stroke-width="1" opacity="0.55" style="--s:88%;--e:94%"></path><path class="kb-sp" pathLength="1" d="M555.7 307.6L619.6 304.3" stroke-width="1" opacity="0.55" style="--s:82%;--e:96%"></path><path class="kb-sp" pathLength="1" d="M552.6 400.1L603.7 417.7" stroke-width="1" opacity="0.55" style="--s:84%;--e:92%"></path><path class="kb-sp" pathLength="1" d="M498.1 474.8L546.4 516.8" stroke-width="1" opacity="0.55" style="--s:86%;--e:94%"></path><path class="kb-sp" pathLength="1" d="M431.7 539.2L456.2 587.3" stroke-width="1" opacity="0.55" style="--s:88%;--e:96%"></path><path class="kb-e" pathLength="1" d="M320 320L320.0 170.0" stroke-width="1.4" opacity="0.7" style="--s:36%;--e:45%"></path><path class="kb-e" pathLength="1" d="M320 320L190.1 395.0" stroke-width="1.4" opacity="0.7" style="--s:37.5%;--e:46.5%"></path><path class="kb-e" pathLength="1" d="M320 320L449.9 395.0" stroke-width="1.4" opacity="0.7" style="--s:39%;--e:48%"></path><path class="kb-e" pathLength="1" d="M320.0 170.0L191.5 122.1" stroke-width="1.4" opacity="0.7" style="--s:40.5%;--e:49.5%"></path><path class="kb-e" pathLength="1" d="M320.0 170.0L273.1 78.5" stroke-width="1.4" opacity="0.7" style="--s:42%;--e:51%"></path><path class="kb-e" pathLength="1" d="M320.0 170.0L365.0 88.3" stroke-width="1.4" opacity="0.7" style="--s:43.5%;--e:45%"></path><path class="kb-e" pathLength="1" d="M320.0 170.0L454.0 113.7" stroke-width="1.4" opacity="0.7" style="--s:36%;--e:46.5%"></path><path class="kb-e" pathLength="1" d="M191.5 122.1L273.1 78.5" stroke-width="1.4" opacity="0.7" style="--s:37.5%;--e:48%"></path><path class="kb-e" pathLength="1" d="M365.0 88.3L454.0 113.7" stroke-width="1.4" opacity="0.7" style="--s:39%;--e:49.5%"></path><path class="kb-e" pathLength="1" d="M190.1 395.0L212.9 530.3" stroke-width="1.4" opacity="0.7" style="--s:40.5%;--e:51%"></path><path class="kb-e" pathLength="1" d="M190.1 395.0L134.3 481.4" stroke-width="1.4" opacity="0.7" style="--s:42%;--e:45%"></path><path class="kb-e" pathLength="1" d="M190.1 395.0L96.9 396.8" stroke-width="1.4" opacity="0.7" style="--s:43.5%;--e:46.5%"></path><path class="kb-e" pathLength="1" d="M190.1 395.0L74.3 307.1" stroke-width="1.4" opacity="0.7" style="--s:36%;--e:48%"></path><path class="kb-e" pathLength="1" d="M212.9 530.3L134.3 481.4" stroke-width="1.4" opacity="0.7" style="--s:37.5%;--e:49.5%"></path><path class="kb-e" pathLength="1" d="M96.9 396.8L74.3 307.1" stroke-width="1.4" opacity="0.7" style="--s:39%;--e:51%"></path><path class="kb-e" pathLength="1" d="M449.9 395.0L555.7 307.6" stroke-width="1.4" opacity="0.7" style="--s:40.5%;--e:45%"></path><path class="kb-e" pathLength="1" d="M449.9 395.0L552.6 400.1" stroke-width="1.4" opacity="0.7" style="--s:42%;--e:46.5%"></path><path class="kb-e" pathLength="1" d="M449.9 395.0L498.1 474.8" stroke-width="1.4" opacity="0.7" style="--s:43.5%;--e:48%"></path><path class="kb-e" pathLength="1" d="M449.9 395.0L431.7 539.2" stroke-width="1.4" opacity="0.7" style="--s:36%;--e:49.5%"></path><path class="kb-e" pathLength="1" d="M555.7 307.6L552.6 400.1" stroke-width="1.4" opacity="0.7" style="--s:37.5%;--e:51%"></path><path class="kb-e" pathLength="1" d="M498.1 474.8L431.7 539.2" stroke-width="1.4" opacity="0.7" style="--s:39%;--e:45%"></path><path class="kb-e" pathLength="1" d="M454.0 113.7L555.7 307.6" stroke-width="1.4" opacity="0.7" style="--s:40.5%;--e:46.5%"></path><path class="kb-e" pathLength="1" d="M431.7 539.2L212.9 530.3" stroke-width="1.4" opacity="0.7" style="--s:42%;--e:48%"></path><path class="kb-e" pathLength="1" d="M74.3 307.1L191.5 122.1" stroke-width="1.4" opacity="0.7" style="--s:43.5%;--e:49.5%"></path><path class="kb-e" pathLength="1" d="M273.1 78.5L320 320" stroke-width="1.4" opacity="0.7" style="--s:36%;--e:51%"></path><path class="kb-e" pathLength="1" d="M134.3 481.4L320 320" stroke-width="1.4" opacity="0.7" style="--s:37.5%;--e:45%"></path><path class="kb-e" pathLength="1" d="M552.6 400.1L320 320" stroke-width="1.4" opacity="0.7" style="--s:39%;--e:46.5%"></path><circle class="kb-halo" cx="320.0" cy="170.0" r="17" stroke-width="1" opacity="0.6" style="--s:57%;--e:63%"></circle><g class="kb-tag kb-tl" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:61%;--e:68%"><rect x="273.0" y="164.5" width="26" height="3" rx="1.5"></rect><rect x="283.0" y="171.5" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="190.1" cy="395.0" r="17" stroke-width="1" opacity="0.6" style="--s:58.4%;--e:64.3%"></circle><g class="kb-tag kb-tl" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:62.4%;--e:69.3%"><rect x="143.1" y="389.5" width="26" height="3" rx="1.5"></rect><rect x="153.1" y="396.5" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="449.9" cy="395.0" r="17" stroke-width="1" opacity="0.6" style="--s:59.8%;--e:65.6%"></circle><g class="kb-tag" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:63.8%;--e:70.6%"><rect x="470.9" y="389.5" width="26" height="3" rx="1.5"></rect><rect x="470.9" y="396.5" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="191.5" cy="122.1" r="14" stroke-width="1" opacity="0.6" style="--s:61.2%;--e:66.9%"></circle><g class="kb-tag kb-tl" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:65.2%;--e:71.9%"><rect x="147.5" y="116.6" width="26" height="3" rx="1.5"></rect><rect x="157.5" y="123.6" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="273.1" cy="78.5" r="13" stroke-width="1" opacity="0.6" style="--s:62.6%;--e:63%"></circle><g class="kb-tag kb-tl" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:66.6%;--e:68%"><rect x="230.1" y="73.0" width="26" height="3" rx="1.5"></rect><rect x="240.1" y="80.0" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="365.0" cy="88.3" r="15" stroke-width="1" opacity="0.6" style="--s:57%;--e:64.3%"></circle><g class="kb-tag" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:61%;--e:69.3%"><rect x="384.0" y="82.8" width="26" height="3" rx="1.5"></rect><rect x="384.0" y="89.8" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="454.0" cy="113.7" r="13" stroke-width="1" opacity="0.6" style="--s:58.4%;--e:65.6%"></circle><g class="kb-tag" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:62.4%;--e:70.6%"><rect x="471.0" y="108.2" width="26" height="3" rx="1.5"></rect><rect x="471.0" y="115.2" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="212.9" cy="530.3" r="14" stroke-width="1" opacity="0.6" style="--s:59.8%;--e:66.9%"></circle><g class="kb-tag kb-tl" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:63.8%;--e:71.9%"><rect x="168.9" y="524.8" width="26" height="3" rx="1.5"></rect><rect x="178.9" y="531.8" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="134.3" cy="481.4" r="13" stroke-width="1" opacity="0.6" style="--s:61.2%;--e:63%"></circle><g class="kb-tag kb-tl" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:65.2%;--e:68%"><rect x="91.3" y="475.9" width="26" height="3" rx="1.5"></rect><rect x="101.3" y="482.9" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="96.9" cy="396.8" r="15" stroke-width="1" opacity="0.6" style="--s:62.6%;--e:64.3%"></circle><g class="kb-tag kb-tl" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:66.6%;--e:69.3%"><rect x="51.9" y="391.3" width="26" height="3" rx="1.5"></rect><rect x="61.9" y="398.3" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="74.3" cy="307.1" r="13" stroke-width="1" opacity="0.6" style="--s:57%;--e:65.6%"></circle><g class="kb-tag kb-tl" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:61%;--e:70.6%"><rect x="31.3" y="301.6" width="26" height="3" rx="1.5"></rect><rect x="41.3" y="308.6" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="555.7" cy="307.6" r="14" stroke-width="1" opacity="0.6" style="--s:58.4%;--e:66.9%"></circle><g class="kb-tag" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:62.4%;--e:71.9%"><rect x="573.7" y="302.1" width="26" height="3" rx="1.5"></rect><rect x="573.7" y="309.1" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="552.6" cy="400.1" r="13" stroke-width="1" opacity="0.6" style="--s:59.8%;--e:63%"></circle><g class="kb-tag" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:63.8%;--e:68%"><rect x="569.6" y="394.6" width="26" height="3" rx="1.5"></rect><rect x="569.6" y="401.6" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="498.1" cy="474.8" r="15" stroke-width="1" opacity="0.6" style="--s:61.2%;--e:64.3%"></circle><g class="kb-tag" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:65.2%;--e:69.3%"><rect x="517.1" y="469.3" width="26" height="3" rx="1.5"></rect><rect x="517.1" y="476.3" width="16" height="3" rx="1.5"></rect></g><circle class="kb-halo" cx="431.7" cy="539.2" r="13" stroke-width="1" opacity="0.6" style="--s:62.6%;--e:65.6%"></circle><g class="kb-tag" fill="#F4F3EF" stroke="none" opacity="0.85" style="--s:66.6%;--e:70.6%"><rect x="448.7" y="533.7" width="26" height="3" rx="1.5"></rect><rect x="448.7" y="540.7" width="16" height="3" rx="1.5"></rect></g></g><g fill="#F4F3EF"><circle class="kb-n" cx="320" cy="320" r="13" style="--dx:-169px;--dy:52px;--o:0.87;--s:16%;--e:28%"></circle><circle class="kb-n" cx="320.0" cy="170.0" r="9" style="--dx:-167px;--dy:37px;--o:0.73;--s:18%;--e:29.3%"></circle><circle class="kb-n" cx="190.1" cy="395.0" r="9" style="--dx:68px;--dy:157px;--o:0.75;--s:20%;--e:30.6%"></circle><circle class="kb-n" cx="449.9" cy="395.0" r="9" style="--dx:32px;--dy:-117px;--o:0.62;--s:22%;--e:31.9%"></circle><circle class="kb-n" cx="191.5" cy="122.1" r="6" style="--dx:174px;--dy:112px;--o:0.78;--s:24%;--e:33.2%"></circle><circle class="kb-n" cx="273.1" cy="78.5" r="5" style="--dx:220px;--dy:59px;--o:0.89;--s:16%;--e:34.5%"></circle><circle class="kb-n" cx="365.0" cy="88.3" r="7" style="--dx:-104px;--dy:-151px;--o:0.56;--s:18%;--e:35.8%"></circle><circle class="kb-n" cx="454.0" cy="113.7" r="5" style="--dx:173px;--dy:16px;--o:0.52;--s:20%;--e:28%"></circle><circle class="kb-n" cx="212.9" cy="530.3" r="6" style="--dx:51px;--dy:129px;--o:0.51;--s:22%;--e:29.3%"></circle><circle class="kb-n" cx="134.3" cy="481.4" r="5" style="--dx:-159px;--dy:37px;--o:0.84;--s:24%;--e:30.6%"></circle><circle class="kb-n" cx="96.9" cy="396.8" r="7" style="--dx:-185px;--dy:-22px;--o:0.7;--s:16%;--e:31.9%"></circle><circle class="kb-n" cx="74.3" cy="307.1" r="5" style="--dx:-86px;--dy:-141px;--o:0.61;--s:18%;--e:33.2%"></circle><circle class="kb-n" cx="555.7" cy="307.6" r="6" style="--dx:229px;--dy:-3px;--o:0.84;--s:20%;--e:34.5%"></circle><circle class="kb-n" cx="552.6" cy="400.1" r="5" style="--dx:-39px;--dy:-143px;--o:0.59;--s:22%;--e:35.8%"></circle><circle class="kb-n" cx="498.1" cy="474.8" r="7" style="--dx:-29px;--dy:115px;--o:0.81;--s:24%;--e:28%"></circle><circle class="kb-n" cx="431.7" cy="539.2" r="5" style="--dx:-171px;--dy:124px;--o:0.65;--s:16%;--e:29.3%"></circle></g><circle class="kb-h" cx="320" cy="320" r="30" fill="none" stroke="#F4F3EF" stroke-width="6"></circle></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #F4F3EF; border-top: 1px solid rgba(17, 17, 17, 0.16)">
+<div style="max-width: 1360px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 56px); box-sizing: border-box">
+<div style="max-width: 720px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">What we connect</div>
+<h2 style="margin: 20px 0 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Your data.<br>Connected.</h2>
+<p style="margin: 24px 0 0; max-width: 560px; font-size: 20px; line-height: 1.5; color: #333333">A real answer is never in one place. It lives in your systems, your spreadsheets and your documents. A knowledge base has to read all three.</p>
+</div>
+<div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 24px">
+<div style="padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Systems</div>
+<ul style="list-style: none; margin: 16px 0 0; padding: 0; font-size: 20px; line-height: 1.35; font-weight: 500">
+<li style="padding: 12px 0; border-bottom: 1px solid rgba(17, 17, 17, 0.14)">Core platform</li>
+<li style="padding: 12px 0; border-bottom: 1px solid rgba(17, 17, 17, 0.14)">ERP &amp; CRM</li>
+<li style="padding: 12px 0; border-bottom: 1px solid rgba(17, 17, 17, 0.14)">Databases</li>
+</ul>
+</div>
+<div style="padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Spreadsheets</div>
+<ul style="list-style: none; margin: 16px 0 0; padding: 0; font-size: 20px; line-height: 1.35; font-weight: 500">
+<li style="padding: 12px 0; border-bottom: 1px solid rgba(17, 17, 17, 0.14)">Bordereaux</li>
+<li style="padding: 12px 0; border-bottom: 1px solid rgba(17, 17, 17, 0.14)">Reports &amp; exports</li>
+<li style="padding: 12px 0; border-bottom: 1px solid rgba(17, 17, 17, 0.14)">Excel files</li>
+</ul>
+</div>
+<div style="padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Documents</div>
+<ul style="list-style: none; margin: 16px 0 0; padding: 0; font-size: 20px; line-height: 1.35; font-weight: 500">
+<li style="padding: 12px 0; border-bottom: 1px solid rgba(17, 17, 17, 0.14)">Contracts &amp; wordings</li>
+<li style="padding: 12px 0; border-bottom: 1px solid rgba(17, 17, 17, 0.14)">Email</li>
+<li style="padding: 12px 0; border-bottom: 1px solid rgba(17, 17, 17, 0.14)">Presentations &amp; PDFs</li>
+<li style="padding: 12px 0; border-bottom: 1px solid rgba(17, 17, 17, 0.14)">Meeting transcripts</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #F4F3EF; border-top: 1px solid rgba(17, 17, 17, 0.16)">
+<div style="max-width: 1360px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 56px) 40px; box-sizing: border-box">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">How your team uses it</div>
+<h2 style="margin: 20px 0 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">One connected base.<br>Three ways to use it.</h2>
+<div style="margin-top: 64px">
+<div style="padding: 72px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 1 1 340px; max-width: 460px; min-width: 0">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">01 / Ask</div>
+<h3 style="margin: 20px 0 0; font-size: clamp(30px, 3vw, 44px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700">Ask it in a chat.</h3>
+<p style="margin: 20px 0 0; font-size: 20px; line-height: 1.5; color: #333333">Plain-language questions in the AI you choose, including your own model. Every answer cites its source.</p>
+</div>
+<div class="ux-ask" style="position: relative; flex: 1.3 1 460px; min-width: 0; box-sizing: border-box; padding: 40px; border-radius: 20px; background: #111111; color: #F4F3EF; box-shadow: 0 32px 64px rgba(17, 17, 17, 0.12); display: flex; flex-direction: column; justify-content: center; min-height: 400px">
+<div style="height: 56px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: center; gap: 14px; border: 1px solid rgba(244, 243, 239, 0.3); border-radius: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4F3EF" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg>
+<span class="ux-a ux-type" style="--s:12%;--e:25%; min-width: 0; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Which contracts renew next quarter, and what changed?</span>
+</div>
+<div style="margin-top: 32px; display: flex; flex-direction: column; gap: 16px">
+<div class="ux-a ux-line" style="--s:28%;--e:31%; height: 12px; width: 92%; border-radius: 6px; background: #F4F3EF"></div>
+<div class="ux-a ux-line" style="--s:31%;--e:34%; height: 12px; width: 100%; border-radius: 6px; background: #F4F3EF"></div>
+<div class="ux-a ux-line" style="--s:34%;--e:37%; height: 12px; width: 84%; border-radius: 6px; background: #F4F3EF"></div>
+<div class="ux-a ux-line" style="--s:37%;--e:40%; height: 12px; width: 58%; border-radius: 6px; background: #F4F3EF; opacity: 0.6"></div>
+</div>
+<div style="margin-top: 32px; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #A5A5A5">Sources</div>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px"><span class="ux-a ux-chip" style="--s:42%;--e:46%; padding: 8px 14px; border: 1px solid rgba(244, 243, 239, 0.35); border-radius: 999px; font-size: 14px; font-weight: 500">Core platform</span><span class="ux-a ux-chip" style="--s:45%;--e:49%; padding: 8px 14px; border: 1px solid rgba(244, 243, 239, 0.35); border-radius: 999px; font-size: 14px; font-weight: 500">Bordereaux</span><span class="ux-a ux-chip" style="--s:48%;--e:52%; padding: 8px 14px; border: 1px solid rgba(244, 243, 239, 0.35); border-radius: 999px; font-size: 14px; font-weight: 500">Contract</span></div>
+</div>
+
+</div>
+<div style="padding: 72px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 1 1 340px; max-width: 460px; min-width: 0">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">02 / See</div>
+<h3 style="margin: 20px 0 0; font-size: clamp(30px, 3vw, 44px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700">Get it as a dashboard.</h3>
+<p style="margin: 20px 0 0; font-size: 20px; line-height: 1.5; color: #333333">Dashboards, reports and PDFs from the same sources, with our built-in AI analytics.</p>
+</div>
+<div class="ux-see" style="position: relative; flex: 1.3 1 460px; min-width: 0; box-sizing: border-box; padding: 40px; border-radius: 20px; background: #111111; color: #F4F3EF; box-shadow: 0 32px 64px rgba(17, 17, 17, 0.12); display: flex; flex-direction: column; justify-content: center; min-height: 400px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #A5A5A5">Atlas</span><span style="font-size: 14px; color: #A5A5A5">Renewals by month</span></div>
+<div style="margin-top: 32px; height: 200px; display: flex; align-items: flex-end; gap: 14px; border-bottom: 1px solid rgba(244, 243, 239, 0.3)"><div class="ux-a ux-bar" style="--s:14%;--e:26%; flex: 1; height: 38%; border-radius: 4px 4px 0 0; background: #A5A5A5; transform-origin: bottom"></div><div class="ux-a ux-bar" style="--s:17%;--e:29%; flex: 1; height: 55%; border-radius: 4px 4px 0 0; background: #A5A5A5; transform-origin: bottom"></div><div class="ux-a ux-bar" style="--s:20%;--e:32%; flex: 1; height: 44%; border-radius: 4px 4px 0 0; background: #A5A5A5; transform-origin: bottom"></div><div class="ux-a ux-bar" style="--s:23%;--e:35%; flex: 1; height: 72%; border-radius: 4px 4px 0 0; background: #F4F3EF; transform-origin: bottom"></div><div class="ux-a ux-bar" style="--s:26%;--e:38%; flex: 1; height: 60%; border-radius: 4px 4px 0 0; background: #F4F3EF; transform-origin: bottom"></div><div class="ux-a ux-bar" style="--s:29%;--e:41%; flex: 1; height: 86%; border-radius: 4px 4px 0 0; background: #F4F3EF; transform-origin: bottom"></div></div>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px"><span class="ux-a ux-chip" style="--s:44%;--e:48%; padding: 8px 14px; border: 1px solid rgba(244, 243, 239, 0.35); border-radius: 999px; font-size: 14px; font-weight: 500">Dashboard</span><span class="ux-a ux-chip" style="--s:47%;--e:51%; padding: 8px 14px; border: 1px solid rgba(244, 243, 239, 0.35); border-radius: 999px; font-size: 14px; font-weight: 500">Report</span><span class="ux-a ux-chip" style="--s:50%;--e:54%; padding: 8px 14px; border: 1px solid rgba(244, 243, 239, 0.35); border-radius: 999px; font-size: 14px; font-weight: 500">PDF</span></div>
+</div>
+
+</div>
+<div style="padding: 72px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 1 1 340px; max-width: 460px; min-width: 0">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">03 / Automate</div>
+<h3 style="margin: 20px 0 0; font-size: clamp(30px, 3vw, 44px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700">Let it run on its own.</h3>
+<p style="margin: 20px 0 0; font-size: 20px; line-height: 1.5; color: #333333">Reminders, reports, reconciliations and routine processes that arrive in the tools your team already uses. You decide how far to go.</p>
+</div>
+<div class="ux-run" style="position: relative; flex: 1.3 1 460px; min-width: 0; box-sizing: border-box; padding: 40px; border-radius: 20px; background: #111111; color: #F4F3EF; box-shadow: 0 32px 64px rgba(17, 17, 17, 0.12); display: flex; flex-direction: column; justify-content: center; min-height: 400px">
+<div class="ux-a ux-msg" style="--s:10%;--e:20%; padding: 20px 22px; border-radius: 14px; background: rgba(244, 243, 239, 0.08); border: 1px solid rgba(244, 243, 239, 0.2)">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #A5A5A5"><span>Every Monday</span><span>8:00</span></div>
+<div style="margin-top: 14px; font-size: 18px; font-weight: 600">Renewals this month, closest first</div>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px"><div style="height: 10px; width: 88%; border-radius: 5px; background: rgba(244, 243, 239, 0.7)"></div><div style="height: 10px; width: 76%; border-radius: 5px; background: rgba(244, 243, 239, 0.7)"></div><div style="height: 10px; width: 64%; border-radius: 5px; background: rgba(244, 243, 239, 0.7)"></div></div>
+</div>
+<div style="margin-top: 36px; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #A5A5A5">How far to go</div>
+<div style="position: relative; margin: 24px 6px 0; height: 1px; background: rgba(244, 243, 239, 0.3)">
+<div class="ux-a ux-fill" style="--s:24%;--e:40%; position: absolute; left: 0; top: 0; height: 1px; width: 100%; background: #F4F3EF"></div>
+<span style="position: absolute; left: 0; top: -3px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #F4F3EF"></span><span style="position: absolute; left: 50%; top: -3px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #F4F3EF"></span><span style="position: absolute; left: 100%; top: -3px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #F4F3EF"></span><span class="ux-a ux-thumb" style="--s:24%;--e:40%; position: absolute; left: 100%; top: -9px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #F4F3EF; box-shadow: 0 0 0 6px rgba(244, 243, 239, 0.15)"></span>
+</div>
+<div style="margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 14px"><span>Remind</span><span style="text-align: center">Reconcile</span><span style="text-align: right; font-weight: 600">Run</span></div>
+<div class="ux-a ux-sent" style="--s:42%;--e:54%; margin-top: 32px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; border-radius: 14px; background: rgba(244, 243, 239, 0.08); border: 1px solid rgba(244, 243, 239, 0.2)">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 8px; background: #F4F3EF; color: #111111; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700" aria-hidden="true">M</span>
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 13px; color: #A5A5A5"><span style="color: #F4F3EF; font-weight: 600"># renewals</span><span>Sent automatically</span></div>
+<div style="margin-top: 8px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4F3EF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path><path d="M9 13h6M9 17h6"></path></svg>
+<span>Renewals report</span><span style="padding: 2px 8px; border: 1px solid rgba(244, 243, 239, 0.35); border-radius: 999px; font-size: 12px; font-weight: 500">PDF</span>
+</div>
+</div>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4F3EF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #F4F3EF; border-top: 1px solid rgba(17, 17, 17, 0.16)">
+<div style="max-width: 1360px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 56px) 0; box-sizing: border-box">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">For every team</div>
+<h2 style="margin: 20px 0 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Every team asks<br>different questions.</h2>
+<p style="margin: 24px 0 0; max-width: 560px; font-size: 20px; line-height: 1.5; color: #333333">The questions that matter cross several systems. One base answers them all.</p>
+</div>
+<div class="qs" style="position: relative; margin-top: 64px; padding-bottom: 112px; overflow: hidden">
+<ul class="qs-track" style="list-style: none; margin: 0; padding: 0; display: flex; width: max-content">
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Underwriting</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which accounts are growing but losing profitability?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Spreadsheets · Documents</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Commercial</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which clients renew soon, and where can we grow?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Documents</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Legal</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which contracts have this clause and open exposure?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Documents · Systems</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Compliance</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which active clients are missing documents?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Documents</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Finance</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which premiums are still unreconciled, by reinsurer?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Spreadsheets</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Technology</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which reports break if this system changes?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Spreadsheets</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">People</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">What does our policy say, and where have we applied it?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Documents · Systems</div>
+</li>
+<li style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Underwriting</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which accounts are growing but losing profitability?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Spreadsheets · Documents</div>
+</li>
+<li style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Commercial</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which clients renew soon, and where can we grow?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Documents</div>
+</li>
+<li style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Legal</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which contracts have this clause and open exposure?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Documents · Systems</div>
+</li>
+<li style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Compliance</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which active clients are missing documents?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Documents</div>
+</li>
+<li style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Finance</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which premiums are still unreconciled, by reinsurer?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Spreadsheets</div>
+</li>
+<li style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Technology</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which reports break if this system changes?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Spreadsheets</div>
+</li>
+<li style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">People</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">What does our policy say, and where have we applied it?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Documents · Systems</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Underwriting</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which accounts are growing but losing profitability?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Spreadsheets · Documents</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Commercial</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which clients renew soon, and where can we grow?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Documents</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Legal</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which contracts have this clause and open exposure?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Documents · Systems</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Compliance</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which active clients are missing documents?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Documents</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Finance</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which premiums are still unreconciled, by reinsurer?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Spreadsheets</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Technology</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">Which reports break if this system changes?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Systems · Spreadsheets</div>
+</li>
+<li class="qs-dup" aria-hidden="true" style="flex: none; width: 380px; margin-right: 40px; box-sizing: border-box; padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">People</div>
+<div style="margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500">What does our policy say, and where have we applied it?</div>
+<div style="margin-top: 20px; font-size: 13px; line-height: 1.4; color: #333333"><span style="font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">Draws on</span><br>Documents · Systems</div>
+</li>
+</ul>
+<div class="qs-fade" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 16%; pointer-events: none; background: linear-gradient(to right, rgba(244, 243, 239, 0.85), rgba(244, 243, 239, 0)); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); -webkit-mask-image: linear-gradient(to right, #000 20%, transparent); mask-image: linear-gradient(to right, #000 20%, transparent)"></div>
+<div class="qs-fade" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; right: 0; width: 16%; pointer-events: none; background: linear-gradient(to left, rgba(244, 243, 239, 0.85), rgba(244, 243, 239, 0)); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); -webkit-mask-image: linear-gradient(to left, #000 20%, transparent); mask-image: linear-gradient(to left, #000 20%, transparent)"></div>
+</div>
+</section>
+
+<section style="background: #F4F3EF; border-top: 1px solid rgba(17, 17, 17, 0.16)">
+<div style="max-width: 1360px; margin: 0 auto; padding: 112px clamp(20px, 4vw, 56px); box-sizing: border-box">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">Trust and governance</div>
+<h2 style="margin: 20px 0 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Answers you can trace.<br>Access you can control.<br>Data that stays yours.</h2>
+<ul style="list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 24px">
+<li style="padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Traceable</div>
+<div style="margin-top: 12px; font-size: 16px; color: #333333">Every answer finds the information across your systems, explains what it means and cites where it came from.</div>
+</li>
+<li style="padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Access by role</div>
+<div style="margin-top: 12px; font-size: 16px; color: #333333">People and AI agents see only the information their role allows.</div>
+</li>
+<li style="padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">In your environment</div>
+<div style="margin-top: 12px; font-size: 16px; color: #333333">Your information is processed in your environment, not ours.</div>
+</li>
+<li style="padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Governed</div>
+<div style="margin-top: 12px; font-size: 16px; color: #333333">A log of every query, plus our expertise to set up your AI governance.</div>
+</li>
+<li style="padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Your AI</div>
+<div style="margin-top: 12px; font-size: 16px; color: #333333">It works with the AI you choose, including your own model.</div>
+</li>
+<li style="padding-top: 24px; border-top: 1px solid #111111">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Your pace</div>
+<div style="margin-top: 12px; font-size: 16px; color: #333333">You choose which systems to connect first and how far to automate.</div>
+</li>
+</ul>
+</div>
+</section>
+
+<section class="on-dark" style="background: #111111; color: #F4F3EF">
+<div class="cta" style="position: relative; overflow: hidden">
+<img class="haze" src="/_blob/f76f13ba814d7fc94159b92d4525d93f" alt="" style="position: absolute; right: 4%; top: 50%; width: 46%; height: auto; transform: translateY(-50%); opacity: 0.55; filter: blur(22px)">
+<div style="position: relative; max-width: 1360px; margin: 0 auto; padding: 104px clamp(20px, 4vw, 56px); box-sizing: border-box">
+<h2 style="margin: 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Tell us your myth.</h2>
+<a href="TellUsYourMyth.dc.html" style="margin-top: 36px; display: inline-flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 14px 24px; border-radius: 4px; background: #F4F3EF; color: #111111; font-size: 18px; font-weight: 600">Tell us your myth.<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+<footer style="border-top: 1px solid #333333">
+<div style="max-width: 1360px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 56px); box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 44px">
+<a href="Main.dc.html" aria-label="Myth, home" style="display: flex"><img src="/_blob/f76f13ba814d7fc94159b92d4525d93f" alt="myth" style="display: block; height: 36px; width: auto"></a>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 12px 44px; font-size: 16px; font-weight: 500">
+<a href="KnowledgeBase.dc.html">Knowledge Base</a>
+<a href="OurApproach.dc.html">Our approach</a>
+<a href="About.dc.html">About</a>
+<a href="TellUsYourMyth.dc.html">Tell us your myth.</a>
+</nav>
+</div>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #A5A5A5">
+<span>From blur to clarity.</span>
+<span>© 2026 Myth</span>
+</div>
+</div>
+</footer>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

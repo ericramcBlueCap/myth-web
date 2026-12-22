@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PAGES } from '../data/site';
+import { webPage, breadcrumbs, organization } from '../data/schema';
+
+const page = PAGES.about;
+const experience = [
+  ['20+', 'Business and transformation', 'In insurance and reinsurance.'],
+  ['30+', 'Technology', 'Building and running systems.'],
+  ['40+', 'Data', 'Data platforms at scale in Latin America.'],
+  ['20+', 'Artificial intelligence', 'Implementing AI across companies.'],
+];
+const chain = [
+  ['Distribution', 'dot'], ['Retail brokerage', 'open'], ['Insurers', 'full'],
+  ['Reinsurance brokerage', 'open'], ['Reinsurers', 'full'], ['Retrocession', 'full'],
+];
+---
+<Base title={page.title} description={page.description} path={page.path} schema={[webPage(page, 'AboutPage', { mainEntity: { '@id': organization['@id'] } }), breadcrumbs(page)]}>
+  <section class="hero wrap">
+    <p class="eyebrow">About</p>
+    <h1 class="h1">From blur<br />to clarity.</h1>
+    <p class="intro">Myth is a technology solutions company for the insurance and reinsurance industry. We connect your company’s systems and turn scattered data into clear, useful knowledge.</p>
+  </section>
+
+  <section class="ruled">
+    <div class="wrap section">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Who we are</p>
+          <h2 class="h2">Born in (re)insurance. Built for (re)insurance.</h2>
+        </div>
+        <p class="body">Myth is made by people who have spent decades inside insurance and reinsurance. Every solution comes from real operations and has been used in them, not adapted afterwards from another industry.</p>
+      </div>
+      <p class="total"><span class="big">110+</span> <span class="years">years of combined experience.</span></p>
+      <ul class="exp">
+        {experience.map(([n, t, d]) => <li><p class="num">{n}</p><h3 class="label">{t}</h3><p class="small">{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="ruled">
+    <div class="wrap section">
+      <div class="split">
+        <div>
+          <p class="eyebrow">The chain we know</p>
+          <h2 class="h2">We know the entire risk transfer chain.</h2>
+        </div>
+        <p class="body">So we speak the language of every link in it, wherever your company sits. Our first conversations are about your use cases, not about explaining insurance to us.</p>
+      </div>
+      <ol class="chain">
+        {chain.map(([name, kind]) => <li class={`label ${kind}`}>{name}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .hero { padding-block: 72px 96px; }
+  .intro { margin-top: 28px; max-width: 560px; font-size: 20px; line-height: 1.45; color: var(--graphite); }
+  .split { display: grid; gap: 32px 72px; align-items: end; }
+  @media (min-width: 960px) { .split { grid-template-columns: 13fr 9fr; } }
+  .total { margin-top: 88px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; font-weight: 700; }
+  .big { font-size: clamp(64px, 8vw, 120px); line-height: .9; letter-spacing: -.05em; }
+  .years { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.2; letter-spacing: -.02em; }
+  .exp { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 24px; }
+  .exp li { padding-top: 24px; border-top: 1px solid var(--ink); }
+  .num { font-size: 40px; line-height: 1; letter-spacing: -.03em; font-weight: 700; }
+  .exp h3 { margin-top: 16px; }
+  .exp .small { margin-top: 8px; }
+
+  /* Chain: vertical on small screens, horizontal from 960px. */
+  .chain { margin-top: 72px; }
+  .chain li { position: relative; padding: 4px 0 36px 48px; letter-spacing: .16em; }
+  .chain li:last-child { padding-bottom: 0; }
+  .chain li::before { content: ''; position: absolute; background: var(--mist); left: 14px; top: 14px; bottom: -14px; width: 1px; }
+  .chain li:last-child::before { display: none; }
+  .chain li::after { content: ''; position: absolute; left: 14px; top: 14px; width: var(--d); height: var(--d); transform: translate(-50%, -50%); border-radius: 50%; background: var(--ink); }
+  .chain .dot { --d: 12px; }
+  .chain .full { --d: 26px; }
+  .chain .open { --d: 24px; }
+  .chain .open::after { border: 1.5px solid var(--ink); background: var(--paper); }
+  @media (min-width: 960px) {
+    .chain { display: grid; grid-template-columns: repeat(6, 1fr); }
+    .chain li, .chain li:last-child { padding: 48px 16px 0 0; }
+    .chain li::before { right: -14px; bottom: auto; width: auto; height: 1px; }
+  }
+</style>

@@ -1,0 +1,293 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Arrow from '../components/Arrow.astro';
+import NodeFigure from '../components/NodeFigure.astro';
+import KnowledgeGraph from '../components/KnowledgeGraph.astro';
+import askImage from '../../assets/images/kb-ask.png';
+import seeImage from '../../assets/images/kb-see.png';
+import automateImage from '../../assets/images/kb-automate.png';
+import { PAGES } from '../data/site';
+import { webPage, breadcrumbs, service } from '../data/schema';
+
+const page = PAGES.knowledgeBase;
+const story = [
+  ['Data', 'Dispersed.', 'Each system keeps its own piece, in its own format.'],
+  ['Information', 'Connected.', 'One knowledge base, organized so people and AI can reach it.'],
+  ['Knowledge', 'With context.', 'Each piece knows what it relates to and where it comes from, so your team gets answers with their source.'],
+  ['Wisdom', 'Wisdom is yours.', 'Knowledge is the base. Wisdom is what you build on it: your experience, your judgment, your decision.'],
+];
+const sources = [
+  ['Systems', ['Core platform', 'ERP & CRM', 'Databases']],
+  ['Spreadsheets', ['Bordereaux', 'Reports & exports', 'Excel files']],
+  ['Documents', ['Contracts & wordings', 'Email', 'Presentations & PDFs', 'Meeting transcripts']],
+] as const;
+// 28px line icons, one per source column.
+const sourceIcons = {
+  Systems: '<rect x="3.5" y="4.5" width="21" height="8" rx="1.5"/><rect x="3.5" y="15.5" width="21" height="8" rx="1.5"/><g fill="#111111" stroke="none"><circle cx="8" cy="8.5" r="1.2"/><circle cx="8" cy="19.5" r="1.2"/></g>',
+  Spreadsheets: '<rect x="3.5" y="4.5" width="21" height="19" rx="1.5"/><path d="M3.5 10.5h21M10.5 4.5v19"/>',
+  Documents: '<path d="M17 3.5H7.5A1.5 1.5 0 0 0 6 5v18a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 22 23V8.5z"/><path d="M17 3.5v5h5M10 14.5h8M10 18.5h8"/>',
+};
+const teams = [
+  ['Underwriting', 'Which accounts are growing but losing profitability?', 'Systems · Spreadsheets · Documents'],
+  ['Commercial', 'Which clients renew soon, and where can we grow?', 'Systems · Documents'],
+  ['Legal', 'Which contracts have this clause and open exposure?', 'Documents · Systems'],
+  ['Compliance', 'Which active clients are missing documents?', 'Systems · Documents'],
+  ['Finance', 'Which premiums are still unreconciled, by reinsurer?', 'Systems · Spreadsheets'],
+  ['Technology', 'Which reports break if this system changes?', 'Systems · Spreadsheets'],
+  ['People', 'What does our policy say, and where have we applied it?', 'Documents · Systems'],
+];
+const trust = [
+  ['Traceable', 'Every answer finds the information across your systems, explains what it means and cites where it came from.'],
+  ['Access by role', 'People and AI agents see only the information their role allows.'],
+  ['In your environment', 'Your information is processed in your environment, not ours.'],
+  ['Governed', 'A log of every query, plus our expertise to set up your AI governance.'],
+  ['Your AI', 'It works with the AI you choose, including your own model.'],
+  ['Your pace', 'You choose which systems to connect first and how far to automate.'],
+];
+const uses = [
+  {
+    label: '01 / Ask', title: 'Ask it in a chat.', image: askImage,
+    text: 'Plain-language questions in the AI you choose, including your own model. Every answer cites its source.',
+    alt: 'Myth chat view: the question "Which contracts renew next quarter, and what changed?" answered with a table of contracts, renewal dates and changes, with numbered sources.',
+  },
+  {
+    label: '02 / See', title: 'Get it as a dashboard.', image: seeImage,
+    text: 'Dashboards, reports and PDFs from the same sources, with our built-in AI analytics.',
+    alt: 'Myth dashboard "Renewals by month": two KPI tiles, a bar chart of monthly renewals and a table of upcoming renewals, with Dashboard, Report and PDF views.',
+  },
+  {
+    label: '03 / Automate', title: 'Let it run on its own.', image: automateImage,
+    text: 'Reminders, reports, reconciliations and routine processes that arrive in the tools your team already uses. You decide how far to go.',
+    alt: 'Myth automation view: a rule that runs every Monday at 8:00, a Remind, Reconcile, Run selector, and a renewals report PDF sent automatically to a team channel.',
+  },
+];
+---
+<Base title={page.title} description={page.description} path={page.path} darkHeader schema={[webPage(page, 'WebPage', { mainEntity: { '@id': service['@id'] } }), breadcrumbs(page), service]}>
+  <div class="on-dark">
+    <section class="hero wrap">
+      <div>
+        <p class="kicker">Myth Knowledge Base</p>
+        <h1>One knowledge base<br />for all<br />your systems.</h1>
+        <p class="intro">Connect the data you already have. Turn it into answers your team can trust.</p>
+        <a href="/tell-us-your-myth/" class="btn">Tell us your myth.<Arrow size={20} /></a>
+      </div>
+      <div class="figure"><NodeFigure /></div>
+    </section>
+  </div>
+
+  <section aria-labelledby="how">
+    <div class="wrap how">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2" id="how">From data<br />to knowledge.</h2>
+      <p class="body">We connect each of your systems and organize what is in them into one knowledge base. Your team and your AI can reach it, and every answer points back to its source.</p>
+    </div>
+    <div class="kb-story on-dark">
+      <div class="kb-stage wrap">
+        <div class="kb-left">
+          <ol class="kb-caps">
+            {story.map(([k, t, d], i) => (
+              <li class={`kb-cap kb-c${i + 1}`}><p class="eyebrow">{k}</p><h3 class="h2">{t}</h3><p class="desc">{d}</p></li>
+            ))}
+          </ol>
+          <div class="kb-rail" aria-hidden="true">
+            <div class="kb-track"><div class="kb-bar" /></div>
+            <div class="kb-labels">{story.map(([k], i) => <span class={`kb-l${i + 1}`}>{k}</span>)}</div>
+          </div>
+        </div>
+        <div class="kb-graph"><KnowledgeGraph /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <p class="eyebrow">What we connect</p>
+    <h2 class="h2">Your data.<br />Connected.</h2>
+    <p class="body lead">A real answer is never in one place. It lives in your systems, your spreadsheets and your documents. A knowledge base has to read all three.</p>
+    <div class="grid sources">
+      {sources.map(([name, items]) => (
+        <div class="cell"><svg class="source-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={sourceIcons[name]} /><h3 class="label">{name}</h3><ul>{items.map((i) => <li>{i}</li>)}</ul></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="ruled">
+    <div class="wrap uses">
+      <p class="eyebrow">How your team uses it</p>
+      <h2 class="h2">One connected base.<br />Three ways to use it.</h2>
+      <div class="ways">
+        {uses.map((u) => (
+          <div class="way">
+            <div class="way-text">
+              <p class="eyebrow">{u.label}</p>
+              <h3>{u.title}</h3>
+              <p class="body">{u.text}</p>
+            </div>
+            <div class="way-image">
+              <Picture src={u.image} alt={u.alt} width={1536} height={1024} formats={['avif', 'webp']} fallbackFormat="jpg" quality={75}
+                widths={[480, 720, 960, 1280, 1536]} sizes="(min-width: 1360px) 716px, (min-width: 960px) 52vw, 92vw" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ruled teams" aria-labelledby="teams">
+    <div class="wrap">
+      <p class="eyebrow">For every team</p>
+      <h2 class="h2" id="teams">Every team asks<br />different questions.</h2>
+      <div class="teams-row">
+        <p class="body">The questions that matter cross several systems. One base answers them all.</p>
+        <button type="button" class="pause" data-marquee-toggle hidden aria-label="Pause the moving questions">Pause</button>
+      </div>
+    </div>
+    <div class="qs" data-marquee>
+      <div class="qs-scroll" tabindex="0" role="group" aria-labelledby="teams">
+        <ul class="qs-track">
+          {teams.map(([team, question, from]) => (
+            <li><h3 class="label">{team}</h3><p class="q">{question}</p><p class="from"><span>Draws on</span><br />{from}</p></li>
+          ))}
+        </ul>
+      </div>
+      <div class="fade left" aria-hidden="true" /><div class="fade right" aria-hidden="true" />
+    </div>
+  </section>
+
+  <section class="ruled">
+    <div class="wrap section">
+      <p class="eyebrow">Trust and governance</p>
+      <h2 class="h2">Answers you can trace.<br />Access you can control.<br />Data that stays yours.</h2>
+      <ul class="grid trust">
+        {trust.map(([t, d]) => <li class="cell"><h3 class="label">{t}</h3><p class="small">{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script src="../scripts/marquee.ts"></script>
+
+<style>
+  .hero { padding-block: 56px 112px; display: grid; gap: 64px 56px; align-items: center; }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
+  h1 { margin-top: 28px; font-size: clamp(48px, 5.8vw, 84px); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; }
+  .intro { margin-top: 32px; max-width: 520px; font-size: 20px; }
+  .hero .btn { margin-top: 40px; }
+  .figure { min-width: 0; }
+  @media (max-width: 479px) { h1 { font-size: clamp(32px, 9.4vw, 48px); } .kicker { letter-spacing: .24em; } }
+  @media (min-width: 1100px) { .hero { grid-template-columns: 1fr 1fr; } }
+
+  .how { padding-block: 112px 64px; }
+  .how .body { margin-top: 24px; max-width: 620px; }
+
+  /* Story, static version */
+  .kb-stage { padding-block: 80px; display: grid; gap: 56px 72px; align-items: center; }
+  .kb-left { max-width: 560px; }
+  .kb-cap + .kb-cap { margin-top: 48px; }
+  .kb-cap h3 { margin-top: 16px; }
+  .desc { margin-top: 20px; max-width: 440px; font-size: 20px; }
+  .kb-rail { display: none; }
+  .kb-track { height: 1px; background: rgb(244 243 239 / .25); }
+  .kb-bar { height: 1px; background: var(--paper); transform-origin: left center; }
+  .kb-labels { margin-top: 16px; display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+  .kb-graph :global(svg) { width: 100%; height: auto; max-width: 640px; margin-inline: auto; }
+  @media (min-width: 1100px) { .kb-stage { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); padding-block: 112px; } }
+
+  .lead { margin-top: 24px; max-width: 560px; }
+  .grid { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 24px; }
+  .cell { padding-top: 24px; border-top: 1px solid var(--ink); }
+  .sources { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .source-icon { margin-bottom: 18px; }
+  .sources ul { margin-top: 16px; font-size: 20px; line-height: 1.35; font-weight: 500; }
+  .sources li { padding-block: 12px; border-bottom: 1px solid rgb(17 17 17 / .14); }
+  .trust p { margin-top: 12px; }
+
+  .uses { padding-block: 112px 40px; }
+  .ways { margin-top: 64px; }
+  .way { padding-block: 72px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 48px 72px; }
+  .way-text { max-width: 460px; }
+  .way h3 { margin-top: 20px; font-size: clamp(30px, 3vw, 44px); line-height: 1.06; letter-spacing: -.03em; font-weight: 700; }
+  .way .body { margin-top: 20px; }
+  .way-image :global(img) { width: 100%; height: auto; border-radius: 20px; box-shadow: 0 32px 64px rgb(17 17 17 / .12); }
+  @media (min-width: 960px) {
+    .way { flex-direction: row; align-items: center; }
+    .way-text { flex: 1 1 340px; }
+    .way-image { flex: 1.3 1 460px; min-width: 0; }
+  }
+
+  .teams { padding-top: 112px; }
+  .teams-row { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; min-height: 60px; }
+  .teams-row .body { max-width: 560px; }
+  .pause { min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid currentColor; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .qs { position: relative; margin-top: 64px; padding-bottom: 112px; }
+  .qs-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .qs-scroll:focus-visible { outline-offset: -2px; }
+  .qs-track { display: flex; width: max-content; padding-left: var(--gutter); }
+  .qs-track > :global(li) { flex: none; width: min(380px, 78vw); margin-right: 40px; padding-top: 24px; border-top: 1px solid var(--ink); }
+  .q { margin-top: 14px; min-height: 64px; font-size: 24px; line-height: 1.3; letter-spacing: -.01em; font-weight: 500; }
+  .from { margin-top: 20px; font-size: 13px; line-height: 1.4; color: var(--graphite); }
+  .from span { font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--label); }
+  .fade { display: none; position: absolute; top: 0; bottom: 0; width: 16%; pointer-events: none; backdrop-filter: blur(9px); }
+  .left { left: 0; background: linear-gradient(to right, rgb(244 243 239 / .85), rgb(244 243 239 / 0)); mask-image: linear-gradient(to right, #000 20%, transparent); }
+  .right { right: 0; background: linear-gradient(to left, rgb(244 243 239 / .85), rgb(244 243 239 / 0)); mask-image: linear-gradient(to left, #000 20%, transparent); }
+  .qs.is-running .qs-scroll { overflow: hidden; }
+  .qs.is-running .qs-track { padding-left: 0; animation: qsmove 60s linear infinite; }
+  .qs.is-running .fade { display: block; }
+  .qs.is-paused .qs-track, .qs.is-running:hover .qs-track { animation-play-state: paused; }
+  @keyframes qsmove { from { transform: translateX(calc(-33.3333% + 300px)); } to { transform: translateX(calc(-66.6667% + 300px)); } }
+
+  /* Pinned story. The graph is sized by viewport height so it also fits phones. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+      .kb-story { height: 3100px; view-timeline: --kbs block; }
+      .kb-stage { position: sticky; top: 0; height: 100vh; height: 100svh; max-height: 900px; padding-block: 0; align-content: center; gap: 24px; }
+      .kb-rail { display: block; margin-top: 24px; }
+      .kb-caps { display: grid; }
+      .kb-cap { grid-area: 1 / 1; margin: 0 !important; }
+      .kb-graph { grid-row: 1; }
+      .kb-graph :global(svg) { max-width: min(100%, 40svh); }
+      .kb-cap, .kb-stage :global(:is(.kb-svg, .kb-n, .kb-e, .kb-sp, .kb-ring, .kb-h, .kb-halo, .kb-tag)), .kb-bar, .kb-l2, .kb-l3, .kb-l4 {
+        animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --kbs; animation-range: contain 0% contain 100%;
+      }
+      .kb-c1 { animation-name: kbc1; } .kb-c2 { animation-name: kbc2; } .kb-c3 { animation-name: kbc3; } .kb-c4 { animation-name: kbc4; }
+      .kb-bar { animation-name: kbbar; }
+      .kb-l2 { animation-name: kbl2; } .kb-l3 { animation-name: kbl3; } .kb-l4 { animation-name: kbl4; }
+      .kb-stage :global(.kb-svg) { animation-name: kbblur; animation-range: contain 0% contain 58%; }
+      .kb-stage :global(.kb-n) { animation-name: kbnode; animation-timing-function: cubic-bezier(.2,.7,.2,1); animation-range: contain var(--s) contain var(--e); }
+      .kb-stage :global(:is(.kb-e, .kb-sp, .kb-ring)) { stroke-dasharray: 1; animation-name: kbdraw; animation-range: contain var(--s) contain var(--e); }
+      .kb-stage :global(.kb-h) { animation-name: kbpop; transform-box: fill-box; transform-origin: center; animation-range: contain 52% contain 62%; }
+      .kb-stage :global(.kb-halo) { animation-name: kbhalo; transform-box: fill-box; transform-origin: center; animation-range: contain var(--s) contain var(--e); }
+      .kb-stage :global(.kb-tag) { animation-name: kbtag; transform-box: fill-box; transform-origin: left center; animation-range: contain var(--s) contain var(--e); }
+      .kb-stage :global(.kb-tl) { transform-origin: right center; }
+    }
+    @media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (max-width: 1099px) {
+      .kb-left { max-width: none; width: 100%; }
+      .desc { margin-top: 12px; font-size: 18px; }
+      .kb-cap h3 { margin-top: 10px; }
+      .kb-labels { margin-top: 14px; font-size: 10px; letter-spacing: .1em; }
+    }
+    @media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 1100px) {
+      .kb-stage { gap: 72px; }
+      .kb-graph { grid-row: auto; }
+      .kb-graph :global(svg) { max-width: min(640px, 80svh); }
+      .kb-rail { margin-top: 56px; }
+    }
+  }
+  @keyframes kbblur { from { filter: blur(10px); } to { filter: blur(0); } }
+  @keyframes kbnode { from { transform: translate(var(--dx), var(--dy)); opacity: var(--o); } to { transform: translate(0, 0); opacity: 1; } }
+  @keyframes kbdraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes kbpop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+  @keyframes kbhalo { from { opacity: 0; transform: scale(.3); } to { opacity: .6; transform: scale(1); } }
+  @keyframes kbtag { from { opacity: 0; transform: scaleX(0); } to { opacity: .85; transform: scaleX(1); } }
+  @keyframes kbbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes kbc1 { 0%, 18% { opacity: 1; transform: none; } 26%, 100% { opacity: 0; transform: translateY(-14px); } }
+  @keyframes kbc2 { 0%, 28% { opacity: 0; transform: translateY(14px); } 34%, 48% { opacity: 1; transform: none; } 54%, 100% { opacity: 0; transform: translateY(-14px); } }
+  @keyframes kbc3 { 0%, 52% { opacity: 0; transform: translateY(14px); } 58%, 74% { opacity: 1; transform: none; } 80%, 100% { opacity: 0; transform: translateY(-14px); } }
+  @keyframes kbc4 { 0%, 78% { opacity: 0; transform: translateY(14px); } 86%, 100% { opacity: 1; transform: none; } }
+  @keyframes kbl2 { 0%, 28% { opacity: .5; } 34%, 100% { opacity: 1; } }
+  @keyframes kbl3 { 0%, 52% { opacity: .5; } 58%, 100% { opacity: 1; } }
+  @keyframes kbl4 { 0%, 78% { opacity: .5; } 84%, 100% { opacity: 1; } }
+</style>

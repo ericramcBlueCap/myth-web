@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Myth — Our approach</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111111}
+a{color:#111111;text-decoration:none}
+a:hover{color:#333333}
+.on-dark a{color:#F4F3EF}
+.on-dark a:hover{color:#A5A5A5}
+.reveal .veil{transition:clip-path 1.6s cubic-bezier(.2,.7,.2,1)}
+.reveal:hover .veil{clip-path:inset(0 100% 0 0)!important}
+.reveal .rule{transition:left 1.6s cubic-bezier(.2,.7,.2,1)}
+.reveal:hover .rule{left:0!important}
+.cta .haze{transition:filter 1.6s ease,opacity 1.6s ease}
+.cta:hover .haze{filter:blur(0)!important;opacity:.9!important}
+.ap-rail{display:none}
+.ap-cap [style*="#A5A5A5"]{color:#6B6B6B!important}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1100px){
+@supports (animation-timeline: view()){
+.ap-story{height:3400px;view-timeline:--aps block}
+.ap-stage{position:sticky;top:0;height:100vh;height:100svh;max-height:900px;min-height:680px;padding-top:0!important;padding-bottom:0!important;align-content:center}
+.ap-rail{display:block}
+.ap-caps{display:grid}
+.ap-cap{grid-area:1/1;margin:0!important}
+.ap-cap,.ap-orb,.ap-hole,.ap-bar,.ap-l2,.ap-l3,.ap-l4{animation-duration:1s;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--aps;animation-range:contain 0% contain 100%}
+.ap-c1{animation-name:apc1}.ap-c2{animation-name:apc2}.ap-c3{animation-name:apc3}.ap-c4{animation-name:apc4}
+.ap-orb{animation-name:aporb}.ap-hole{animation-name:aphole}
+.ap-bar{animation-name:apbar}
+.ap-l2{animation-name:apl2}.ap-l3{animation-name:apl3}.ap-l4{animation-name:apl4}
+@keyframes aporb{0%,20%{filter:blur(40px)}48%{filter:blur(18px)}70%,100%{filter:blur(0)}}
+@keyframes aphole{0%,20%{transform:scale(0)}48%{transform:scale(.5)}72%{transform:scale(.74)}100%{transform:scale(.95)}}
+@keyframes apbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes apc1{0%,18%{opacity:1;transform:none}24%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes apc2{0%,22%{opacity:0;transform:translateY(14px)}28%,44%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes apc3{0%,46%{opacity:0;transform:translateY(14px)}52%,68%{opacity:1;transform:none}74%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes apc4{0%,70%{opacity:0;transform:translateY(14px)}76%,100%{opacity:1;transform:none}}
+@keyframes apl2{0%,22%{opacity:.4}28%,100%{opacity:1}}
+@keyframes apl3{0%,46%{opacity:.4}52%,100%{opacity:1}}
+@keyframes apl4{0%,70%{opacity:.4}76%,100%{opacity:1}}
+}}
+@media (max-width: 1099px){
+.ap-stage{padding-top:40px!important;padding-bottom:88px!important}
+.ap-col{display:flex;flex-direction:column;max-width:640px!important;flex-basis:100%!important}
+.ap-orbcol{display:none}
+.ap-glyph{transform:scale(2);transform-origin:0 50%;margin:16px 30px 16px 0}
+.ap-cap{margin-bottom:0!important;padding-top:44px}
+.ap-cap:first-child{padding-top:28px}
+.ap-cap+.ap-cap{margin-top:12px;border-top:1px solid rgba(17,17,17,.16)}
+.ap-cap p{font-size:18px!important}
+.ap-labels{font-size:10px!important;letter-spacing:.14em!important}
+}
+@media (max-width: 1099px) and (prefers-reduced-motion: no-preference){
+@supports (animation-timeline: view()){
+.ap-story{view-timeline:--aps block}
+.ap-rail{display:block;order:-1;position:sticky;top:0;z-index:6;background:#F4F3EF;margin-top:0!important;padding:16px 0 14px}
+.ap-bar{animation:apbarm 1s linear both;animation-timeline:--aps;animation-range:contain 0% contain 100%}
+.ap-cap{animation:aprise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+@keyframes apbarm{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes aprise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+}}
+</style>
+</helmet>
+<div style="background: #111111; color: #111111; font-family: Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.5; overflow: clip">
+<div style="background: #F4F3EF">
+
+<header style="max-width: 1360px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 56px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="Main.dc.html" aria-label="Myth, home" style="display: flex"><img src="/_blob/5cc9a90220a3fb1dae8a8e3dafdc29d3" alt="myth" style="display: block; height: 40px; width: auto"></a>
+<nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 44px; font-size: 16px; font-weight: 500">
+<a href="KnowledgeBase.dc.html">Knowledge Base</a>
+<a href="OurApproach.dc.html" aria-current="page" style="padding-bottom: 4px; border-bottom: 1px solid #111111">Our approach</a>
+<a href="About.dc.html">About</a>
+<a href="TellUsYourMyth.dc.html" style="display: inline-flex; align-items: center; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 12px 20px; border-radius: 4px; background: #111111; color: #F4F3EF; font-weight: 600">Tell us your myth.<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+</nav>
+</header>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 56px) 56px; box-sizing: border-box">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">Our approach</div>
+<h1 style="margin: 24px 0 0; font-size: clamp(52px, 6.7vw, 96px); line-height: 1; letter-spacing: -0.04em; font-weight: 700">From the impossible<br>to the real.</h1>
+<p style="margin: 28px 0 0; max-width: 520px; font-size: 20px; line-height: 1.45; color: #333333">Aim as high as you want. We get there in four steps, and you decide how far to go.</p>
+</section>
+
+<section style="border-top: 1px solid rgba(17, 17, 17, 0.16)">
+<div class="ap-story">
+<div class="ap-stage" style="max-width: 1360px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 56px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 72px">
+<div class="ap-col" style="flex: 1 1 440px; max-width: 540px; min-width: 0">
+<div class="ap-caps">
+<div class="ap-cap ap-c1" style="margin-bottom: 64px">
+<div style="display: flex; align-items: center; gap: 14px"><div class="ap-glyph" style="width: 28px; height: 28px; flex: none; display: flex; align-items: center; justify-content: center"><div style="width: 18px; height: 18px; border-radius: 50%; background: #111111; filter: blur(3.5px)"></div></div><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">Step 01</div></div>
+<h3 style="margin: 16px 0 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Tell us<br>your myth.</h3>
+<p style="margin: 20px 0 0; max-width: 480px; font-size: 20px; line-height: 1.5; color: #333333">We listen. What do you consider impossible, and why?</p>
+<div style="margin-top: 28px; max-width: 480px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 20px; font-size: 16px; line-height: 1.45">
+<div style="padding: 14px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">You get</div><div style="padding: 12px 0; border-top: 1px solid rgba(17, 17, 17, 0.16)">The challenge, written clearly as the myth we will question.</div>
+<div style="padding: 14px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); border-bottom: 1px solid rgba(17, 17, 17, 0.16); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">You decide</div><div style="padding: 12px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); border-bottom: 1px solid rgba(17, 17, 17, 0.16); font-weight: 600">Whether it is worth questioning.</div>
+</div>
+</div>
+<div class="ap-cap ap-c2" style="margin-bottom: 64px">
+<div style="display: flex; align-items: center; gap: 14px"><div class="ap-glyph" style="width: 28px; height: 28px; flex: none; display: flex; align-items: center; justify-content: center"><div style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 4px solid #333333; filter: blur(1.6px)"></div></div><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">Step 02</div></div>
+<h3 style="margin: 16px 0 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Question the<br>impossible.</h3>
+<p style="margin: 20px 0 0; max-width: 480px; font-size: 20px; line-height: 1.5; color: #333333">We look at your systems, your data and your constraints, security and governance included, and we question what everyone assumes can’t be done. Then we tell you where you can start.</p>
+<div style="margin-top: 28px; max-width: 480px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 20px; font-size: 16px; line-height: 1.45">
+<div style="padding: 14px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">You get</div><div style="padding: 12px 0; border-top: 1px solid rgba(17, 17, 17, 0.16)">What you thought couldn’t be done, and what can, with a clear recommendation on where to start.</div>
+<div style="padding: 14px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); border-bottom: 1px solid rgba(17, 17, 17, 0.16); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">You decide</div><div style="padding: 12px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); border-bottom: 1px solid rgba(17, 17, 17, 0.16); font-weight: 600">Where to start.</div>
+</div>
+</div>
+<div class="ap-cap ap-c3" style="margin-bottom: 64px">
+<div style="display: flex; align-items: center; gap: 14px"><div class="ap-glyph" style="width: 28px; height: 28px; flex: none; display: flex; align-items: center; justify-content: center"><div style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 4px solid #111111"></div></div><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">Step 03</div></div>
+<h3 style="margin: 16px 0 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Prove what’s<br>possible.</h3>
+<p style="margin: 20px 0 0; max-width: 480px; font-size: 20px; line-height: 1.5; color: #333333">We connect your first systems, set up your Knowledge Base and run real cases on your own data.</p>
+<div style="margin-top: 28px; max-width: 480px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 20px; font-size: 16px; line-height: 1.45">
+<div style="padding: 14px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">You get</div><div style="padding: 12px 0; border-top: 1px solid rgba(17, 17, 17, 0.16)">A working Knowledge Base your team can use to ask, see and automate, with answers that cite their sources.</div>
+<div style="padding: 14px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); border-bottom: 1px solid rgba(17, 17, 17, 0.16); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">You decide</div><div style="padding: 12px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); border-bottom: 1px solid rgba(17, 17, 17, 0.16); font-weight: 600">Which cases matter most.</div>
+</div>
+</div>
+<div class="ap-cap ap-c4" style="margin-bottom: 64px">
+<div style="display: flex; align-items: center; gap: 14px"><div class="ap-glyph" style="width: 28px; height: 28px; flex: none; display: flex; align-items: center; justify-content: center"><div style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #111111"></div></div><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #333333">Step 04</div></div>
+<h3 style="margin: 16px 0 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Scale what<br>works.</h3>
+<p style="margin: 20px 0 0; max-width: 480px; font-size: 20px; line-height: 1.5; color: #333333">We make it robust and keep adding data sources, use cases and teams.</p>
+<div style="margin-top: 28px; max-width: 480px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 20px; font-size: 16px; line-height: 1.45">
+<div style="padding: 14px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">You get</div><div style="padding: 12px 0; border-top: 1px solid rgba(17, 17, 17, 0.16)">A Knowledge Base that is part of how your teams work.</div>
+<div style="padding: 14px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); border-bottom: 1px solid rgba(17, 17, 17, 0.16); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A5A5A5">You decide</div><div style="padding: 12px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); border-bottom: 1px solid rgba(17, 17, 17, 0.16); font-weight: 600">How far to go: which systems, which teams, how much to automate.</div>
+</div>
+</div>
+</div>
+<div class="ap-rail" style="margin-top: 40px">
+<div style="height: 1px; background: rgba(17, 17, 17, 0.2)"><div class="ap-bar" style="height: 1px; background: #111111; transform-origin: left center"></div></div>
+<div class="ap-labels" style="margin-top: 16px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase"><span>01 Myth</span><span class="ap-l2">02 Question</span><span class="ap-l3">03 Prove</span><span class="ap-l4">04 Scale</span></div>
+</div>
+</div>
+<div class="ap-orbcol" style="flex: 1 1 480px; min-width: 0">
+<div role="img" aria-label="A circle that goes from a blurred disc to a sharp, thin ring as the four steps advance." style="position: relative; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 1 / 1">
+<div class="ap-orb" style="position: absolute; inset: 14%; border-radius: 50%; background: #A5A5A5; overflow: hidden"><div class="ap-hole" style="position: absolute; inset: 0; border-radius: 50%; background: #F4F3EF; transform: scale(0.97)"></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+<section class="on-dark" style="background: #111111; color: #F4F3EF">
+<div class="cta" style="position: relative; overflow: hidden">
+<img class="haze" src="/_blob/f76f13ba814d7fc94159b92d4525d93f" alt="" style="position: absolute; right: 4%; top: 50%; width: 46%; height: auto; transform: translateY(-50%); opacity: 0.55; filter: blur(22px)">
+<div style="position: relative; max-width: 1360px; margin: 0 auto; padding: 104px clamp(20px, 4vw, 56px); box-sizing: border-box">
+<p style="margin: 0; max-width: 440px; font-size: 20px; line-height: 1.5; color: #A5A5A5">It starts with the challenge you consider impossible.</p>
+<h2 style="margin: 20px 0 0; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700">Tell us your myth.</h2>
+<a href="TellUsYourMyth.dc.html" style="margin-top: 36px; display: inline-flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 14px 24px; border-radius: 4px; background: #F4F3EF; color: #111111; font-size: 18px; font-weight: 600">Tell us your myth.<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+<footer style="border-top: 1px solid #333333">
+<div style="max-width: 1360px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 56px); box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 44px">
+<a href="Main.dc.html" aria-label="Myth, home" style="display: flex"><img src="/_blob/f76f13ba814d7fc94159b92d4525d93f" alt="myth" style="display: block; height: 36px; width: auto"></a>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 12px 44px; font-size: 16px; font-weight: 500">
+<a href="KnowledgeBase.dc.html">Knowledge Base</a>
+<a href="OurApproach.dc.html">Our approach</a>
+<a href="About.dc.html">About</a>
+<a href="TellUsYourMyth.dc.html">Tell us your myth.</a>
+</nav>
+</div>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #A5A5A5">
+<span>From blur to clarity.</span>
+<span>© 2026 Myth</span>
+</div>
+</div>
+</footer>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4600}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

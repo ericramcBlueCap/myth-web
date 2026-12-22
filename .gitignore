@@ -1,0 +1,6 @@
+node_modules/
+dist/
+myth-site.zip
+.astro/
+.env
+.DS_Store

@@ -1,0 +1,32 @@
+---
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+const path = Astro.url.pathname;
+const links = [
+  ['/knowledge-base/', 'Knowledge Base'],
+  ['/our-approach/', 'Our approach'],
+  ['/about/', 'About'],
+];
+const current = (href: string) => (path === href ? 'page' : undefined);
+---
+<header class="site-header wrap">
+  <a href="/" class="logo-link" aria-label="Myth, home"><Logo /></a>
+  <nav aria-label="Primary">
+    {links.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
+    <a href="/tell-us-your-myth/" class="btn btn-sm" aria-current={current('/tell-us-your-myth/')}>Tell us your myth.<Arrow /></a>
+  </nav>
+</header>
+<style>
+  .site-header {
+    position: relative; z-index: 3; padding-block: 28px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+  }
+  .logo-link { display: flex; }
+  .logo-link :global(.logo) { height: 40px; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 44px; font-size: 16px; font-weight: 500; }
+  nav a:not(.btn) { padding-block: 4px; border-bottom: 1px solid transparent; }
+  nav a:not(.btn)[aria-current] { border-bottom-color: currentColor; }
+  @media (max-width: 600px) {
+    nav { column-gap: 24px; }
+  }
+</style>
